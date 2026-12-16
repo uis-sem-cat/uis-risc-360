@@ -17,6 +17,6 @@ function channels62(j){
 let offer62
 window.addEventListener('beforeinstallprompt',e=>{offer62=e})
 function install62(){
- modal.innerHTML=title('UIS · V62','Instal·lar al mòbil',btn('Tancar','modal.close()'))+'<h3>iPhone i iPad</h3><p>Obre l’adreça web amb Safari. Toca Compartir → Afegir a la pantalla d’inici. Activa «Obrir com a app web» si apareix i prem Afegir.</p><h3>Android</h3><p>Obre el web amb Chrome. Menú ⋮ → Instal·la i crea una drecera (o Afegeix a la pantalla d’inici) → Instal·la.</p>'+(offer62?btn('Instal·la ara','offer62?.prompt();offer62=null;modal.close()','primary'):'')+'<p>Cal tenir accés al web. Comprova la versió i la connexió abans del servei. Les dades en directe, els visors i les fitxes externes necessiten xarxa.</p>'
+ modal.innerHTML=title('UIS · V64','Instal·lar al mòbil',btn('Tancar','modal.close()'))+'<h3>iPhone i iPad</h3><p>Obre l’adreça web amb Safari. Toca Compartir → Afegir a la pantalla d’inici. Activa «Obrir com a app web» si apareix i prem Afegir.</p><h3>Android</h3><p>Obre el web amb Chrome. Menú ⋮ → Instal·la i crea una drecera (o Afegeix a la pantalla d’inici) → Instal·la.</p>'+(offer62?btn('Instal·la ara','offer62?.prompt();offer62=null;modal.close()','primary'):'')+'<p>Cal tenir accés al web. Comprova la versió i la connexió abans del servei. Les dades en directe, els visors i les fitxes externes necessiten xarxa.</p>'
  modal.showModal()
 }

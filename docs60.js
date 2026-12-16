@@ -42,14 +42,15 @@ function local61(dbName,store,key){
 let url61
 function pdfUrl61(blob){if(url61)URL.revokeObjectURL(url61);return url61=URL.createObjectURL(blob)}
 function library60(i=0){
- tab=i
- if(i===1)library57()
+ tab=i;section64=0
+ if(i===5)app.innerHTML=title('Biblioteca · Formació UIS','Vestit i desvestit dels EPI',btn('Tornar','library60()'))+videos63()
+ else if(i===1)library57()
  else app.innerHTML=title('Consulta · Unitat d’Intervenció i Suport','Biblioteca',btn('Detectors','go(6)'))+
- (i===0?'<div class=hub60>'+[['Procediments UIS','Guies de consulta i PDF disponibles','list',2],['Productes químics','FISQ, ONU, CAS i FDS del fabricant','chem',1],['Fonts de consulta','CHEMM, CAMEO, ALOHA i recursos oficials','map',3],['Incendis forestals','INFOCAT, Pla Alfa i Bombers','fire',4]].map(([t,d,k,j])=>btn(icon(k)+'<span><b>'+t+'</b><small>'+d+'</small></span>›',j===4?'openFire60()':'library60('+j+')')).join('')+'</div>'+panel('<h2>Accés ràpid</h2><div class=row>'+btn('Suport vital avançat','go(5)')+btn('Meteo','go(7)')+btn('Plans i avisos','go(0)')+btn('METHANE','methane61()')+'</div>'):
+ (i===0?'<div class=hub60>'+[['Vídeos EPI','Vestit i desvestit · 3 vídeos de la UIS','shield',5],['Procediments UIS','12 PDF · Biocàpsula, EPI, descontaminació i equips','list',2],['Productes químics','FISQ, ONU, CAS i FDS del fabricant','chem',1],['Fonts de consulta','CHEMM, CAMEO, ALOHA i recursos oficials','map',3],['Incendis forestals','INFOCAT, Pla Alfa i Bombers','fire',4]].map(([t,d,k,j])=>btn(icon(k)+'<span><b>'+t+'</b><small>'+d+'</small></span>›',j===4?'openFire60()':'library60('+j+')')).join('')+'</div>'+panel('<h2>Accés ràpid</h2><div class=row>'+btn('Suport vital avançat','go(5)')+btn('Meteo','go(7)')+btn('Plans i avisos','go(0)')+btn('METHANE','methane61()')+'</div>'):
  panel('<h2>'+(i===2?'Procediments UIS':'Fonts de consulta')+'</h2><div class=fields><label>Cerca<input type=search id=search60 oninput="list60()" placeholder="Títol, codi, tema o versió…"></label><label>Àmbit<select id=group60 onchange="list60()"><option value="">Tots els àmbits</option>'+options60()+'</select></label></div>'+
- (i===2?'<p>Guies de referència. Consulta els procediments vigents de la unitat.</p>':'<p>Recursos externs. Alguns són en anglès.</p>')+'<div id=results60></div>'))
- app.querySelector('.heading').insertAdjacentHTML('afterend','<div class="row sub60">'+['Inici','Química','Procediments','Fonts'].map((t,j)=>btn(t,'library60('+j+')',i===j?'dark':'')).join('')+'</div>')
- if(i===2){list60();refresh60()}
+ (i===2?'<p>Documents interns · Cal accés a la plataforma privada.  Consulta la data i comprova la vigència amb la unitat.</p><div id=filters64>'+menu64()+'</div>':'<p>Recursos externs. Alguns són en anglès.</p>')+'<div id=results60></div>'))
+ app.querySelector('.heading').insertAdjacentHTML('afterend','<div class="row sub60">'+['Inici','Química','Procediments','Fonts','Vídeos EPI'].map((t,n)=>{let j=n===4?5:n;return btn(t,'library60('+j+')',i===j?'dark':'')}).join('')+'</div>')
+ if(i===2){el('results60').insertAdjacentHTML('beforebegin',btn('Vídeos EPI · Vestit i desvestit','library60(5)','primary wide'));list60();refresh60()}
  if(i===3)list60()
  window.scrollTo(0,0)
 }
@@ -69,7 +70,7 @@ function list60(){
  let local=docs60.map((r,j)=>match(r.group,[r.title,r.version,r.code].join(' '))?'<div class="item row spread"><div><div class=tag>PDF local · '+esc(types60[r.group])+'</div><b>'+esc(r.title)+'</b><br><small>'+esc([r.code,r.version,r.owner,r.review?'Revisió prevista '+r.review:''].filter(Boolean).join(' · '))+'</small></div>'+btn('Consultar','read60('+j+')')+'</div>':'').join('')
  let guides61=[[0,'METHANE · Comunicació','methane61()'],[0,'Plans de protecció civil','go(0)'],[1,'INFOCAT · Incendis forestals','openFire60()'],[2,'Fitxes químiques i descontaminació','go(3,1)'],[2,'Assistència al pacient químic','go(5)'],[3,'Assistència al pacient biològic','go(5,1)'],[4,'Assistència al pacient radiològic','go(5,2)'],[5,'INUNCAT · Inundacions','go(2);flood59()'],[6,'Guies assistencials','go(5)'],[7,'Assistència en entorn policial','go(5,3)'],[8,'MultiRAE i MiniRAE · Factors PID','go(6)'],[9,'Fonts de consulta','go(3,3)']]
  let links=guides61.filter(([g,t])=>match(g,t)).map(([g,t,k])=>btn(esc(t)+' ›',k,'wide result57')).join('')
- host.innerHTML=local+links||'Cap coincidència'
+ host.innerHTML=papers64(q,v)+(section64?'':local+links)||'Cap coincidència'
 }
 async function read60(j){
  let r=docs60[j]
@@ -79,3 +80,5 @@ async function read60(j){
  modal.addEventListener('close',()=>{setTimeout(()=>URL.revokeObjectURL(url),90000)},{once:true});modal.showModal()
  }catch{say('PDF no disponible en aquest navegador')}
 }
+
+function videos63(){return panel('<h2>Vídeos EPI · UIS</h2><p>Els tres vídeos de vestit i desvestit es consulten a la plataforma privada. Cal tenir-hi accés.</p>'+link('Obre la videoteca UIS ↗',base64UIS+'#epi'))}
