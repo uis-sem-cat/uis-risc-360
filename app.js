@@ -1,32 +1,44 @@
-const el=id=>document.getElementById(id),app=el('app'),modal=el('modal'),esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;"),norm=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(),icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>',btn=(t,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+t+'</button>',link=(t,u)=>'<a class="btn" target="_blank" rel="noopener noreferrer" href="'+esc(u)+'">'+t+' ↗</a>',panel=s=>'<section class=panel>'+s+'</section>',title=(k,t,b='')=>'<div class=heading><div><div class=tag>'+k+'</div><h1>'+esc(t)+'</h1></div>'+b+'</div>',now=()=>new Date().toLocaleString('ca-ES',{timeZone:'Europe/Madrid'}),key='uis51-local-1'
-let data={items:[],id:null},view=0,tab=0,map,pin,timer,geo=0
-try{data=JSON.parse(localStorage.getItem(key))||data}catch{}
-const current=()=>data.items.find(x=>x.id===data.id),plan=x=>plans.find(p=>p[0]===x.plan),checks=x=>['Enllaç amb CECOS i comandament establert',...plan(x).slice(4),'Relleu o tancament comunicat i registrat']
-function save(){try{localStorage.setItem(key,JSON.stringify(data));el('storage').textContent='Desat localment en aquest navegador. No se sincronitza.'}catch{el('storage').textContent='Error de desament. Exporta el resum.';say('Sense desament local. Exporta abans de sortir.')}}
+const el=id=>document.getElementById(id),app=el('app'),modal=el('modal'),esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;"),norm=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(),icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>',btn=(t,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+t+'</button>',link=(t,u)=>'<a class="btn" target="_blank" rel="noopener noreferrer" href="'+esc(u)+'">'+t+' ↗</a>',panel=s=>'<section class=panel>'+s+'</section>',title=(k,t,b='')=>'<div class=heading><div><div class=tag>'+k+'</div><h1>'+esc(t)+'</h1></div>'+b+'</div>',now=()=>new Date().toLocaleString('ca-ES',{timeZone:'Europe/Madrid'})
+let view=2,tab=0,map,pin,timer,geo=0,lastView61
 function say(s){clearTimeout(timer);el('toast').textContent=s;el('toast').hidden=false;timer=setTimeout(()=>el('toast').hidden=true,3600)}
 function clock(){el('clock').textContent=new Date().toLocaleTimeString('ca-ES',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});el('network').textContent=navigator.onLine?'● En línia':'○ Sense xarxa'}clock();setInterval(clock,5000);ononline=onoffline=clock
-function go(i=0,j=0){if(typeof drawing!=='undefined'&&drawing&&!confirm('Descartar el perímetre inacabat?'))return;drawing=false;if(i!==3&&i!==2)draft59=null;wxSeq++;geo++;if(map){map.remove();map=null;pin=null}view=i;tab=j;el('nav').innerHTML=['Plans','Incident','Mapa','Biblioteca','Eines','SVA','Detectors','Meteo'].map((t,n)=>btn(icon(['shield','list','map','chem','tools','cross','wave','wind'][n])+t,'go('+n+')',n===i?'on':'')).join('');[home,incident,spatial,library57,tools,clinical,detectors57,weather57][i]();window.scrollTo(0,0)}
 const colors=[['#fff2d6','#93600a'],['#e1f1ff','#1763a0'],['#ffe8df','#b74419'],['#efe9ff','#6645aa'],['#daf4ef','#067468']]
-function home(){let x=current();app.innerHTML=(x?panel('<div class="row spread"><div><div class=tag>Registre seleccionat · '+x.plan+'</div><strong>'+esc(x.E||x.id)+'</strong></div>'+btn('Obrir incident →','go(1)','primary')+'</div>'):'')+title('Protecció Civil · Catalunya','Plans d’emergència','<input class=search id=q placeholder="Cerca un pla o un risc…" aria-label="Cerca un pla o un risc">')+'<div class=cards id=cards></div><p style="margin-top:20px" class=muted>Selecciona un pla per obrir la fitxa i crear un registre. La selecció no activa cap pla.</p><div class=row>'+link('Catàleg oficial',root+'plans-proteccio-civil/plans-especials/')+link('Estat publicat · CECAT','https://analisi.transparenciacatalunya.cat/d/wj9c-j6vf')+'</div>'
+
+function go(i=2,j=0){
+ if(drawing&&!confirm('Descartar el perímetre inacabat?'))return
+ drawing=false;wxSeq++;geo++
+ if(map){lastView61=[map.getCenter(),map.getZoom()];map.remove();map=null;pin=null}
+ view=i;tab=j
+ el('nav').innerHTML=[[2,'map','Mapa'],[0,'shield','Plans'],[1,'list','Zones'],[7,'wind','Meteo'],[3,'chem','Biblioteca'],[5,'cross','SVA'],[6,'wave','Detectors'],[4,'tools','Fonts']].map(([n,k,t])=>btn(icon(k)+t,'go('+n+')',n===i?'on':'')).join('')
+ if(i===1||i===2){spatial();if(i===1)pane(3)}
+ else if(i===3||i===4)library60(i===4?3:j)
+ else if(i===5)clinical(j)
+ else if(i===6)detectors57(j)
+ else if(i===7)weather57()
+ else home()
+ window.scrollTo(0,0)
+}
+function home(){app.innerHTML=title('Protecció Civil · Catalunya','Plans d’emergència','<input class=search id=q placeholder="Cerca un pla o un risc…" aria-label="Cerca un pla o un risc">')+'<div class=cards id=cards></div><p style="margin-top:20px" class=muted>Selecciona un pla per consultar-ne la fitxa i les capes relacionades.</p><div class=row>'+link('Catàleg oficial',root+'plans-proteccio-civil/plans-especials/')+link('Estat publicat · CECAT','https://analisi.transparenciacatalunya.cat/d/wj9c-j6vf')+'</div>'
 el('q').oninput=()=>{el('cards').innerHTML=plans.map(([p,t,k,c],i)=>norm(p+' '+t).includes(norm(el('q').value))?btn('<span class=symbol style="--bg:'+colors[c][0]+';--ink:'+colors[c][1]+'">'+icon(k)+'</span><span><strong>'+p+'</strong><small>'+t+'</small></span>','start('+i+')','plan'):'').join('')||'Cap coincidència'};el('q').oninput();guardHome59()}
-function start(i){let [p,t]=plans[i];modal.innerHTML=title('Pla de referència',p,btn('Tancar','modal.close()'))+'<h2>'+t+'</h2><ul>'+plans[i].slice(4).map(v=>'<li>'+v+'</li>').join('')+'</ul><form><label>Ubicació o referència de l’exercici<input id=place required maxlength=130 placeholder="Municipi, via o sector"></label><p class=muted>Registre local de prova. No incloguis dades personals. La fase s’anota només quan es comunica.</p><div class=row><button class=primary>Crear incident</button>'+link('Pla oficial',source(p))+'</div></form>';modal.querySelector('form').onsubmit=e=>{e.preventDefault();let E=el('place').value.trim();if(!E)return;let id='UIS-'+Date.now().toString(36).toUpperCase(),x={id,plan:p,E,T:t,created:now(),done:[],log:[]};data.items.unshift(x);data.id=id;log('Obertura · '+p+' · '+E);modal.close();if([0,1,3,4].includes(i))main59();else go(1)};modal.showModal()}
-function log(text){current().log.unshift({time:now(),text});save()}
-function pick(i){data.id=data.items[i].id;save();go(1)}
-function field(k,t){return '<label>'+t+'<input maxlength=400 data-key="'+k+'" value="'+esc(current()[k])+'"></label>'}
-app.addEventListener('input',e=>{let k=e.target.dataset.key;if(k){current()[k]=e.target.value;save()}})
-function incident(){let x=current();if(!x){app.innerHTML=title('Registres locals','Cap incident obert')+btn('Seleccionar un pla','go(0)','primary');return}
-app.innerHTML=title(x.plan+' · '+x.id,x.E||'Incident',btn('+ Nou incident','go(0)','primary'))+'<div class="row actions59">'+btn('Operador · escenari','go(2);pane(7)','primary')+btn('INUNCAT','go(2);flood59()')+btn('Ploma i sectors','go(2);pane(3)')+'</div>'+(history59(x)?'<details><summary>Previsió arxivada · '+date53(x.wx59.stamp)+'</summary><pre style="white-space:pre-wrap">'+esc(history59(x))+'</pre></details>':'')+'<label>Registres del dispositiu<select onchange="pick(this.selectedIndex)">'+data.items.map(a=>'<option '+(a===x?'selected':'')+'>'+esc(a.plan+' · '+a.E+' · '+a.created)+'</option>').join('')+'</select></label><div class=tabs>'+['Seguiment','METHANE','Cronologia','Informe'].map((s,i)=>btn(s,'go(1,'+i+')',tab===i?'on':'')).join('')+'</div><div id=body></div>'
-let side=panel('<h2>Referències</h2><div class=stack>'+link(x.plan+' · Generalitat',source(x.plan))+' '+link('Estat · CECAT','https://analisi.transparenciacatalunya.cat/d/wj9c-j6vf')+' '+(x.facility!=null?btn('Fitxa industrial','go(2);facility(current().facility)'):'')+' '+btn('Ubicar al mapa','go(2)')+' '+btn('Meteo i radar','incident56()','primary')+' '+btn('Fitxes químiques','go(3)')+'</div><small>La fase és manual. Verifica la font, l’àmbit i l’hora. No hi ha connexió amb la sala.</small>')
-let main=''
-if(!tab)main=panel('<h2>Fase comunicada</h2><form id=phase><div class=fields><label>Fase o canvi<input required id=status51 placeholder="Text rebut"></label><label>Font i hora de comunicació<input required id=origin placeholder="Canal, dia i hora"></label></div><button class=dark>Registrar canvi</button></form><div class=item style="margin-top:12px">'+esc(x.phase||'Sense comunicació registrada')+'</div>')+panel('<div class="row spread"><h2>Comprovacions UIS</h2><b class=pill>'+x.done.length+' / 5</b></div><progress max=5 value='+x.done.length+'></progress>'+checks(x).map((s,i)=>'<label class=check><input type=checkbox '+(x.done.includes(i)?'checked':'')+' onchange="check('+i+',this.checked)">'+s+'</label>').join('')+'<small>Suport al registre. Completar la llista no autoritza l’accés.</small>')
-if(tab===1)main=panel('<h2>Comunicació al CECOS</h2>'+Object.entries(prompts).map(([k,t])=>field(k,k+' · '+t)).join('')+'<div class=row>'+btn('Registrar comunicació feta','snapshot()','dark')+btn('Veure resum','go(1,3)')+'</div><small>Desa una còpia del missatge al diari. No envia res.</small>')
-if(tab===2)main=panel('<h2>Diari de l’incident</h2><form id=journal><label>Novetat, recurs o relleu<textarea id=entry required maxlength=800></textarea></label><button class=dark>Afegir anotació</button></form>'+x.log.map(l=>'<div class=item><small>'+l.time+'</small><br>'+esc(l.text)+'</div>').join(''))
-if(tab===3){main=panel('<div class=row>'+btn('Copiar','copyReport()','primary')+btn('Descarregar TXT','download()')+btn('Imprimir / PDF','print()')+'</div><pre id=report>'+esc(report())+'</pre>');side=panel('<h2>Gestió local</h2><p>Exporta abans d’esborrar. Aquesta acció elimina el registre d’aquest navegador.</p>'+btn('Esborrar aquest registre','erase()'))}
-el('body').innerHTML='<div class=grid><div>'+main+'</div><div>'+side+'</div></div>';if(el('phase'))el('phase').onsubmit=e=>{e.preventDefault();if(!el('origin').value.trim()||!el('status51').value.trim())return;x.phase=el('status51').value+' · '+el('origin').value;log('Fase · '+x.phase);incident()};if(el('journal'))el('journal').onsubmit=e=>{e.preventDefault();if(el('entry').value.trim())log(el('entry').value);incident()};el('body').previousSibling.querySelector('.on').scrollIntoView({block:'nearest',inline:'nearest'})}
-function check(i,v){let x=current();x.done=v?[...x.done,i]:x.done.filter(a=>a!==i);log((v?'Fet · ':'Reobert · ')+checks(x)[i]);incident()}
-function message(){let x=current();return Object.entries(prompts).map(([k,t])=>k+' · '+t+' — '+(x[k]?.trim()||'Sense dades')).join('\n')}
-function snapshot(){if(!current().M?.trim()||!current().E?.trim())return say('Completa com a mínim M i E');if(confirm('Confirmes que ja ho has comunicat al CECOS?')){log('METHANE comunicat segons operador\n'+message());go(1,2)}}
-function report(){let x=current();return ['PLATAFORMA OPERATIVA UIS · UNITAT D’INTERVENCIÓ I SUPORT · PROVA LOCAL',x.plan+' / '+x.id,x.created+' · Hora de Barcelona','Fase: '+(x.phase||'Sense comunicació registrada'),'Punt: '+(x.point?.join(', ')||'Sense coordenades'),'Producte de consulta: '+(x.chem||'—'),'\nMETHANE',message(),'\nCOMPROVACIONS',...checks(x).map((s,i)=>(x.done.includes(i)?'[x] ':'[ ] ')+s),'\nCRONOLOGIA',...x.log.slice().reverse().map(l=>l.time+' · '+l.text),source(x.plan)].join('\n')+appendix(x)+report53(x)+history59(x)}
-async function copyReport(){try{await navigator.clipboard.writeText(report());say('Resum copiat')}catch{let r=document.createRange();r.selectNodeContents(el('report'));getSelection().removeAllRanges();getSelection().addRange(r);say('Text seleccionat. Utilitza Copiar.')}}
-function download(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([report()],{type:'text/plain;charset=utf-8'}));a.download=current().id+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
-function erase(){if(confirm('Esborrar definitivament '+current().id+'?')){data.items=data.items.filter(x=>x!==current());data.id=data.items[0]?.id||null;save();go(1)}}
+
+function start(i){
+ let [p,t]=plans[i]
+ if(p==="INFOCAT"){day60=0;mode60=1;return planMap61(i)}
+ let live=navigator.onLine&&rows59&&Date.now()-stamp59<600000
+ let r=live?rows59.filter(v=>norm(v.plaacronim)===norm(p)):[]
+ modal.innerHTML=title('Protecció Civil',p,btn('Tancar','modal.close()'))+'<h2>'+esc(t)+'</h2>'+(r.length?r.map(v=>'<div class=item><span class="severity59 s'+severity59(v)+'">'+esc(v.plafase)+'</span><p>'+esc(v.fasedatahora)+' · '+esc(v.descripcio)+'</p></div>').join(''):'<p class=note>'+(live?'Sense fase publicada amb aquest nom. Pot haver-hi serveis locals.':'Estat desconegut. Comprova la font oficial.')+'</p>')+'<h3>Informació clau per contrastar</h3><ul>'+plans[i].slice(4).map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul><div class="row actions59">'+btn('Mapa · '+p,'modal.close();planMap61('+i+')','primary')+btn('Meteo','modal.close();go(7)')+btn('Zonificació','modal.close();go(1)')+link('Pla oficial',source(p))+link('Estat · CECAT',cecat59)+'</div>'
+ modal.showModal()
+}
+function planMap61(i){
+ go(2)
+ if(i===3)return flood59()
+ if(i===4){preset59([]);openFire60();return}
+ if(i===5)return choose55([2,3,4,5])
+ if(i===2)return choose55([6,7])
+ if(i<=1)return choose55([0,1,8,9])
+ preset59([]);pane([9,10,11].includes(i)?2:1)
+}
+function methane61(){
+ modal.innerHTML=title('Consulta ràpida','METHANE',btn('Tancar','modal.close()'))+Object.entries(prompts).map(([k,t])=>'<div class=item><b>'+k+'</b> · '+esc(t)+'</div>').join('')
+ modal.showModal()
+}

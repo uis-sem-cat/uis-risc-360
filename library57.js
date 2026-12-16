@@ -22,7 +22,7 @@ function guide57(u){
  return '<div class=item><b>ONU '+u+' · GRE 2024</b><p>Transport, fase inicial. Comprova denominació i forma a l’índex groc. Si està ressaltada consulta també les taules verdes segons fuita, dia o nit i condicions. Diferencia incendi de vessament.</p><div class=row>'+link('Índex · p. '+Object.values(pages)[0],pdf+Object.values(pages)[0])+Object.keys(pages).map(g=>link('Guia '+g+' · p. '+(parseInt(g)*2-64),pdf+(parseInt(g)*2-64))).join('')+'</div></div>'
 }
 function library57(){
- app.innerHTML=title('Risc químic · OIT / OMS','Biblioteca',btn('Detectors','go(6)'))+'<div class="lib57"><div>'+panel('<label>Nom, sinònim, ONU, CAS o FISQ<input type=search id=q57 oninput="find57()" placeholder="Cloro, pastilles, 1017…"></label><div class=row>'+['Clor','Amoníac','HF','Pastilles'].map((n,j)=>btn(n,'card57('+[0,1,8,75][j]+')')).join('')+'</div><p id=count57 class=muted></p><div id=list57></div>')+'</div><div id=card57>'+panel('<h2>Consulta ràpida</h2><p>1.699 fitxes internacionals en castellà. Cerca per nom o sinònim. Els 77 registres locals també inclouen CAS i, quan consta, ONU.</p><p>Per consultar una guia de transport escriu ONU i quatre xifres. Per cercar una fitxa concreta escriu FISQ i el número.</p><p>Les fitxes externes necessiten connexió. Dins de cada registre pots desar el PDF de la FDS del proveïdor.</p>'+link('INSST · FISQ','https://www.insst.es/documentacion/colecciones-tecnicas/fisq'))+'</div></div>'
+ app.innerHTML=title('Risc químic · OIT / OMS','Biblioteca',btn('Detectors','go(6)'))+'<div class="lib57"><div>'+panel('<label>Nom, sinònim, ONU, CAS o FISQ<input type=search id=q57 oninput="find57()" placeholder="Cloro, pastilles, 1017…"></label><div class=row>'+['Clor','Amoníac','HF','Pastilles'].map((n,j)=>btn(n,'card57('+[0,1,8,75][j]+')')).join('')+'</div><p id=count57 class=muted></p><div id=list57></div>')+'</div><div id=card57>'+panel('<h2>Consulta ràpida</h2><p>1.699 fitxes internacionals en castellà. Cerca per nom o sinònim. Els 77 registres locals també inclouen CAS i, quan consta, ONU.</p><p>Per consultar una guia de transport escriu ONU i quatre xifres. Per cercar una fitxa concreta escriu FISQ i el número.</p><p>Les fitxes externes necessiten connexió. Confirma la formulació exacta a la FDS del proveïdor.</p>'+link('INSST · FISQ','https://www.insst.es/documentacion/colecciones-tecnicas/fisq'))+'</div></div>'
  find57()
 }
 function find57(limit=30){
@@ -35,38 +35,20 @@ function find57(limit=30){
 }
 function use57(i,record){
  let o=entries57[i],name=chemicals[i]?.join(' · ')||o.name+' · FISQ '+o.k
- if(record&&current()){chemical56=null;current().chem=name;log('Consulta química · identitat per confirmar · '+name);say('Consulta registrada');return}
- owner56=current()||scratch;chemical56=name;let p=scene===owner56&&focusPoint?.slice();go(2);if(p)center52(p);pane(7)
+ owner56=scratch;chemical56=name;let p=scene===owner56&&focusPoint?.slice();go(2);if(p)center52(p);pane(7)
 }
 function card57(i){
  let {name,u,c,k}=entries57[i],a=care57[i],keys=[k,...({8:['0283'],21:['1119'],36:['0084','0085','0086'],62:['0695']}[i]||[])].filter(x=>cards57[x])
  let host=el('card57')
- host.innerHTML=panel('<div class=tag>'+esc([u&&u!=='—'?'ONU '+u:'',c?'CAS '+c:'',k!=='-'?'FISQ '+k:''].filter(Boolean).join(' · '))+'</div><h2>'+esc(name)+'</h2><p>'+esc(a?.[1]||cards57[k]?.[1]||'Consulta la descripció física i els perills a la fitxa de la substància o a la FDS.')+'</p><div class=row>'+btn('Operador i meteo','use57('+i+',false)','primary')+(current()?btn('Anotar consulta','use57('+i+',true)'):'')+btn('PID','go(6);filterPID57('+i+')')+'</div><h3>Identificació i perills</h3><p>Confirma estat físic i concentració. Les FISQ relacionades poden correspondre a altres formulacions.'+(i===9?' El clorur d’hidrogen gasós és diferent de la solució aquosa.':'')+'</p><div class=stack>'+keys.map(fisq57).join('')+(c?link('PubChem · CAS','https://pubchem.ncbi.nlm.nih.gov/#query='+c):'')+'</div><details><summary>FDS del fabricant · PDF local</summary><div id=pdf57></div></details><h3>Zonificació</h3>'+guide57(u)+'<p><b>Calenta</b> · Exclusió i rescat especialitzat. <b>Tèbia</b> · Control d’accés i descontaminació. <b>Freda</b> · Recepció neta i evacuació. Confirma límits i accessos amb comandament segons mesures, vent, relleu i evolució. Cap radi fix garanteix seguretat.</p><h3>EPI i respiració</h3><p>Atmosfera desconeguda, deficient en oxigen o amb perill immediat per a la vida · no hi entris. Només equips habilitats amb ERA de pressió positiva i vestit compatible amb el risc cutani i els vapors. Una FFP3 no protegeix de gasos ni vapors.</p><p>Per rebre contaminats comprova amb PRL i comandament la barrera del vestit, guants, botes, ulleres i protecció facial. Revisa permeació i temps de pas per al producte i tasca a la FDS §8 i al fabricant. No triïs filtre només pel nom.</p><h3>Descontaminació del pacient</h3><p>Evita contaminació secundària, aïlla la roba i prevén hipotèrmia. '+(a?.[2]||'Comprova primers auxilis i reactivitat amb aigua a la FISQ i FDS §4 i §10. No neutralitzis sobre la pell ni extrapolïs la neteja del vessament al pacient.')+'</p><details><summary>Diphoterine® i Hexafluorine®</summary>'+wash54(c||'')+'</details><h3>Assistència i antídots</h3><p>En condicions segures, ABCDE i suport vital sense demora. Comunica a CECOS via, hora, durada, símptomes i descontaminació. No provoquis el vòmit. Prealerta el receptor.</p><div class=note>'+ (a?.[3]||'Sense indicació específica recollida aquí. Consulta toxicologia i direcció mèdica ara si hi ha exposició. Això no exclou que existeixi tractament específic.')+'</div><div class=row>'+(a?.[0]?link('CDC · clínica',refs57[a[0]]):'')+link('OSHA · protecció',refs57.ppe)+btn('Tornar a la cerca',"el('q57').focus()")+'</div>')
+ host.innerHTML=panel('<div class=tag>'+esc([u&&u!=='—'?'ONU '+u:'',c?'CAS '+c:'',k!=='-'?'FISQ '+k:''].filter(Boolean).join(' · '))+'</div><h2>'+esc(name)+'</h2>'+(risk62[i]?'<div class=note>'+risk62[i]+'</div>':'')+'<p>'+esc(a?.[1]||cards57[k]?.[1]||'Consulta la FISQ i la FDS de la formulació exacta.')+'</p>'+(a?'':'<p class=note>Orientació general. Obre la FISQ o la FDS per consultar els riscos específics, primers auxilis i incompatibilitats.</p>')+'<div class="row jumps62">'+['EPI','Descontaminació','Assistència','Zones'].map((t,n)=>btn(t,'jump62('+ (620+n) +')',n===0?'dark':'')).join('')+btn('Mapa i vent','use57('+i+',false)','primary')+btn('PID','go(6);filterPID57('+i+')')+'</div><h3>Identificació i perills</h3><p>Confirma estat físic i concentració. Les FISQ relacionades poden correspondre a altres formulacions.'+(i===9?' El clorur d’hidrogen gasós és diferent de la solució aquosa.':'')+'</p><div class=stack>'+keys.map(fisq57).join('')+(c?link('PubChem · CAS','https://pubchem.ncbi.nlm.nih.gov/#query='+c):'')+'</div><div id=pdf57></div><h3 id=623>Abordatge i zonificació</h3><p>Atura’t fora de l’àrea de risc. Confirma amb Bombers el vent, les mesures, l’accés segur, la sortida i el punt de recepció sanitària. No travessis el núvol.</p>'+guide57(u)+'<p><b>Calenta</b> · Exclusió i rescat especialitzat. <b>Tèbia</b> · Control d’accés i descontaminació. <b>Freda</b> · Recepció neta i evacuació. Confirma límits i accessos amb comandament segons mesures, vent, relleu i evolució. Cap radi fix garanteix seguretat.</p><h3 id=620>EPI i respiració</h3><p>Atmosfera desconeguda, deficient en oxigen o amb perill immediat per a la vida · no hi entris. Només equips habilitats amb ERA de pressió positiva i vestit compatible amb el risc cutani i els vapors. Una FFP3 no protegeix de gasos ni vapors.</p>'+epi62(i)+'<h3 id=621>Descontaminació del pacient</h3><p>Evita contaminació secundària, aïlla la roba i prevén hipotèrmia. '+(a?.[2]||'Comprova primers auxilis i reactivitat amb aigua a la FISQ i FDS §4 i §10. No neutralitzis sobre la pell ni extrapolïs la neteja del vessament al pacient.')+'</p><div class=row>'+btn('Material UIS · FAST-ACT i rentat','jump62(624)')+'</div><h3 id=622>Assistència i antídots</h3><p>En condicions segures, ABCDE i suport vital sense demora. Comunica a CECOS via, hora, durada, símptomes i descontaminació. No provoquis el vòmit. Prealerta el receptor.</p><div class=note>'+ (a?.[3]||'Sense indicació específica recollida aquí. Consulta toxicologia i direcció mèdica ara si hi ha exposició. Això no exclou que existeixi tractament específic.')+'</div><p><b>Signes d’alarma</b> · Estridor, dificultat respiratòria, alteració de consciència, convulsions, inestabilitat circulatòria o lesió ocular. Activa suport mèdic urgent. Revalora encara que inicialment estigui estable.</p><div class=row>'+(a?.[0]?link('CDC · clínica',refs57[a[0]]):'')+link('OSHA · protecció',refs57.ppe)+'</div><div id=624></div>'+wash54(k==='0283'?'7664-39-3':c||'')+btn('Tornar a la cerca',"el('q57').focus();jump62('q57')",'wide'))
  pdf57(i);if(innerWidth<941)host.scrollIntoView()
 }
-function store57(key,op='get',value){
- return new Promise((ok,fail)=>{
- let request=indexedDB.open('uis-fds57',1)
- request.onupgradeneeded=()=>request.result.createObjectStore('pdf')
- request.onerror=()=>fail()
- request.onsuccess=()=>{let db=request.result,t=db.transaction('pdf',op==='get'?'readonly':'readwrite'),s=t.objectStore('pdf'),r=op==='put'?s.put(value,key):s[op](key)
- t.oncomplete=()=>{db.close();ok(r.result)};t.onabort=()=>{db.close();fail()}}
- })
-}
-async function pdf57(i,op='get'){
+
+async function pdf57(i){
  let host=el('pdf57'),key=entries57[i].c||'icsc'+entries57[i].k
  try{
- if(op==='put'){
- let f=el('file57').files[0],label=el('label57').value.trim()
- if(!label||!f||!(await f.slice(0,5).text()).startsWith('%PDF-'))return say('Indica producte, proveïdor i adjunta un PDF vàlid')
- if(await store57(key)&&!confirm('Substituir la FDS local?'))return
- await store57(key,op,{label,f})
- }
- if(op==='delete'&&confirm('Eliminar la FDS local?'))await store57(key,op)
- let doc=await store57(key)
- if(host!==el('pdf57'))return
- if(host.url)URL.revokeObjectURL(host.url)
- host.innerHTML='<p>La FISQ és general. Comprova que la FDS coincideixi amb el producte, la concentració i la revisió vigent. Un PDF per registre en aquest navegador. Es perd si esborres les dades locals.</p>'+(doc?'<b>'+esc(doc.label)+'</b><div class=row>'+link('Obre PDF',host.url=URL.createObjectURL(doc.f))+btn('Elimina',"pdf57("+i+",'delete')")+'</div>':'')+'<input id=label57 aria-label="Producte i proveïdor" placeholder="Marca, concentració, proveïdor i revisió"><input type=file id=file57 accept="application/pdf">'+btn('Desa PDF',"pdf57("+i+",'put')")
- }catch{host.textContent='Emmagatzematge de PDF no disponible. Comprova permisos i espai.'}
+ let doc=await local61('uis-fds57','pdf',key)
+ if(!doc||!host.isConnected)return
+ host.innerHTML='<div class=item>'+esc(doc.label)+' '+link('FDS local',pdfUrl61(doc.f))+'</div>'
+ }catch{}
 }
-
