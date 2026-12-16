@@ -3,7 +3,7 @@ const keys56='wind_speed_10m,wind_direction_10m,wind_gusts_10m,temperature_2m,re
 function fieldButtons(){return '<div id=area53></div>'}
 function controls56(){
  if(!el('area53'))return
- el('area53').innerHTML='<div class="row switches56">'+[['vent','Vent'],['temp','Temperatura'],['hr','Humitat']].map(([key,title])=>btn(title,"metricChange56(&quot;"+key+"&quot;)",metric56===key?'dark':'')).join('')+'</div><div class="row spread">'+(field53?btn('Enquadrar','fit53()')+btn('Només punt','resetField()'):btn('Capa de 25 punts','loadField()','wide'))+'</div><small>Model a 2 m per a temperatura i humitat. Les fletxes indiquen cap on bufa el vent. Les cel·les poden coincidir.</small>'}
+ el('area53').innerHTML='<div class="row switches56">'+[['vent','Vent'],['temp','Temperatura'],['hr','Humitat'],['pluja','Pluja']].map(([key,title])=>btn(title,"metricChange56(&quot;"+key+"&quot;)",metric56===key?'dark':'')).join('')+'</div><div class="row spread">'+(field53?btn('Enquadrar','fit53()')+btn('Només punt','resetField()'):btn('Capa de 25 punts','loadField()','wide'))+'</div><small>Model a 2 m per a temperatura i humitat. Les fletxes indiquen cap on bufa el vent. Les cel·les poden coincidir.</small>'}
 function metricChange56(v){metric56=v;if(!field53&&v!=='vent'){loadField();return}controls56();selectHour(hourIndex)}
 async function loadField(){
  let box=el('area53'),n=++gridRequest,pts=[]
@@ -29,10 +29,10 @@ function drawField(t){
  if(!Number.isFinite(s)||s<0||!Number.isFinite(d)||d<0||d>360)continue
  html='<strong style="transform:rotate('+((d+180)%360)+'deg)">'+(s?'↑':'·')+'</strong><span>'+s.toFixed(1)+'</span>'
  }else{
- let temp=metric56==='temp',value=temp?a:b
- if(!Number.isFinite(value)||(!temp&&(value<0||value>100)))continue
- css+=' dot56 '+(temp?'temp56':'rh56')
- html='<b>'+value.toFixed(temp?1:0)+(temp?'°C':'%')+'</b>'}
+ let temp=metric56==='temp',rain=metric56==='pluja',value=temp?a:rain?h.precipitation?.[i]:b
+ if(!Number.isFinite(value)||(!temp&&(value<0||(!rain&&value>100))))continue
+ css+=' dot56 '+(temp?'temp56':rain?'rain59':'rh56')
+ html='<b>'+value.toFixed(temp||rain?1:0)+(temp?'°C':rain?' mm':'%')+'</b>'}
  count++
  L.marker(point,{interactive:false,keyboard:false,zIndexOffset:2000,icon:L.divIcon({className:css,iconSize:metric56==='vent'?[42,42]:[48,30],html})}).addTo(windLayer)}
  return count}

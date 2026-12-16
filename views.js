@@ -7,5 +7,5 @@ function showChem(i){let [n,u,c]=chemicals[i],s=special[u];el('detail').innerHTM
 function recordChem(i){chemical56=null;current().chem=chemicals[i].join(' · ');log('Consulta, identitat no confirmada · '+current().chem);say('Consulta registrada')}
 function toolsChem(i){go(4);el('frame').onload=()=>{let w=el('frame').contentWindow;w.launch51('lib','chem15');w.showChem(chemicals[i]);w.document.getElementById('chemcard').scrollIntoView()}}
 function tools(){app.innerHTML=title('Mòduls de consulta · V50','Eines de suport',link('Obrir a pantalla completa','eines.html'))+'<div class=note>Les eines funcionen en una sessió independent. Les consultes, zones i observacions no passen al registre. En sortir es perden les dades de sessió. Les cerques i la meteorologia utilitzen serveis externs.</div><iframe title="Eines UIS" id=frame src="eines.html"></iframe>'}
-go(2)
+mount59();go(2)
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>el('offline').textContent='Interfície en memòria cau. Mapes i dades externes requereixen xarxa.').catch(()=>el('offline').textContent='Sense garantia de memòria cau.')

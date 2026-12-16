@@ -38,3 +38,18 @@ body:has(#desk) main{width:96%;max-width:1550px;margin:12px auto}.top51{margin:0
 @media(max-width:850px){.uis58{gap:16px;padding-block:14px;min-height:74px}.uis58 img{width:190px}.unit58{padding-left:16px}.unit58 strong{font-size:19px}.unit58 span{font-size:14px}}
 @media(max-width:620px){.uis58{grid-template-columns:1fr auto;gap:12px 4px;display:grid;padding:14px 5% 11px}.uis58 img{width:min(55vw,205px)}.unit58{border:0;padding:0;grid-row:2;grid-column:1/-1}.unit58 strong{font-size:19px}.unit58 span{font-size:13px;margin-top:2px}.live58 time{font-size:19px}.live58 #network{font-size:11px}}
 @media print{.uis58{display:flex;background:white}.live58{display:none}}
+.guardBar59{background:#fff;display:flex;align-items:center;gap:8px;padding:5px max(4%,(100% - 1140px)/2);border-bottom:1px solid #d5dfe6}
+.guardBar59 button{min-height:34px;font-size:13px;padding:5px 9px}
+.guardBar59 button:first-child{border:0;flex:1;justify-content:flex-start;min-width:0;padding-left:0;gap:12px}
+#guard59{text-align:left;overflow-wrap:anywhere}
+.guardBar59 small{margin-left:auto;white-space:nowrap;color:#35495b}
+.severity59{background:#e8eef2;color:#253849;font-weight:750;padding:4px 8px;border-radius:4px}
+.s1{background:#fff2b7;color:#614800}.s2{background:#ffd6b5;color:#852d00}.s3{background:#aa172c;color:white}
+.actions59{margin:12px 0}.wind59{width:100%;display:grid;grid-template-columns:1fr .65fr 1.5fr;align-items:center;gap:3px;font-size:13px;padding:6px;margin:4px 0}
+.wind59.dark .arrow57{color:#ffe91a}
+#sections button.on{background:#fff4ab;color:#132b3b;border-color:#ffc900}
+#compare59:not(:empty){border-top:1px solid #dee5ec;padding-top:12px;margin:12px 0}
+#prod59{width:100%}#side select{max-width:100%}
+@media(min-width:901px){#desk{height:calc(100dvh - 273px)}}
+@media(max-width:680px){.guardBar59{padding:5px 3%}.guardBar59 button:first-child{gap:4px}.guardBar59 small{display:none}.guardBar59 button{font-size:11px}.top51 .row{gap:4px}.top51 button{font-size:12px;padding:6px 9px}#sections button{min-height:36px;padding:6px 2px}}
+.dot56.rain59 b{background:#115880;color:white;font-size:12px;white-space:nowrap;padding:4px 6px;border-radius:6px}.guardBar59 button:first-child{white-space:normal}

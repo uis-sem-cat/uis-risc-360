@@ -1,7 +1,7 @@
 const compass=a=>['N','NE','E','SE','S','SO','O','NO'][Math.round(a/45)%8],time52=t=>new Date(t*1000).toLocaleTimeString('ca-ES',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Madrid',hour12:false})
 let series=[],level=10,hourIndex=0,stamp=0
 async function hours(){
- gridRequest++;metric56='vent';field53=null;if(!focusPoint)return;let n=++wxSeq;windLayer.clearLayers();series=[];hint();el('timeline').textContent='Consultant Open-Meteo…'
+ gridRequest++;metric56='vent';field53=null;if(!focusPoint)return;let n=++wxSeq;windLayer.clearLayers();series=[];hint();if(mode53===7)show59();el('timeline').textContent='Consultant Open-Meteo…'
  try{let keys='wind_speed_10m,wind_direction_10m,wind_gusts_10m,temperature_2m,relative_humidity_2m,precipitation,wind_speed_80m,wind_direction_80m'
  let r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+focusPoint[0].toFixed(5)+'&longitude='+focusPoint[1].toFixed(5)+'&hourly='+keys+'&forecast_hours=10&timeformat=unixtime',{signal:AbortSignal.timeout(15000),cache:'no-store'})
  if(!r.ok)throw Error("HTTP "+r.status);let result=await r.json(),u=result.hourly_units,h=result.hourly;if(u.temperature_2m!=='°C'||u.relative_humidity_2m!=='%'||u.wind_speed_10m!=='km/h'||u.wind_speed_80m!=='km/h')throw Error();if(n!==wxSeq)return

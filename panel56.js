@@ -18,14 +18,14 @@ function fix56(v,unit){return Number.isFinite(v)?v+' '+unit:'—'}
 function windText56(w){return !w?'Sense dada':!w.speed?'Calma':w.speed+' km/h · de '+w.dir+'° cap a '+compass(w.to)+' ('+w.to+'°)'}
 function selectHour(i){
  if(!el('hours')||!series[i])return
- if(Math.floor(Date.now()/3600000)!==Math.floor(stamp/3600000)){wxSeq++;gridRequest++;windLayer.clearLayers();series=[];field53=null;hint();el('timeline').textContent='Canvi d’hora. Actualitza la previsió.';return}
+ if(Math.floor(Date.now()/3600000)!==Math.floor(stamp/3600000)){wxSeq++;gridRequest++;windLayer.clearLayers();series=[];field53=null;hint();if(mode53===7)show59();el('timeline').textContent='Canvi d’hora. Actualitza la previsió.';return}
  if(i>0&&(radar56||radStatus)){clearRadar();say('Radar ocult durant la previsió futura.')}
  hourIndex=i;let a=series[i],w=readWind(a);windLayer.clearLayers();let count=field53?drawField(a[0]):0;if(!field53&&w)wind({...w,point:focusPoint})
- let name=metric56==='vent'?'Vent '+level+' m · km/h':metric56==='hr'?'Humitat · %':'Temperatura · °C'
+ let name=metric56==='vent'?'Vent '+level+' m · km/h':metric56==='hr'?'Humitat · %':metric56==='pluja'?'Pluja prevista · mm hora anterior':'Temperatura · °C'
  el('mapHint').innerHTML='<b>Model '+time52(a[0])+(i?' · +'+i+' h':' · H')+' · '+name+'</b>'+(field53?' · '+count+'/25 punts':' · '+windText56(w))
  el('hourread').innerHTML='<div class="read56"><small>Model · '+date53(a[0]*1000)+'</small><div class=stats56>'+[['Temperatura',fix56(a[4],'°C')],['Humitat',fix56(a[5],'%')],['Ratxa 10 m',fix56(a[3],'km/h')],['Precipitació',fix56(a[6],'mm')]].map(v=>'<div><small>'+v[0]+'</small><strong>'+v[1]+'</strong></div>').join('')+'<b>Vent '+level+' m · '+windText56(w)+'</b></div>'
  el('hours').innerHTML=series.map((r,j)=>'<button aria-pressed="'+(j===i)+'" class="'+(j===i?'picked':'')+'" onclick="selectHour('+j+')"><b>'+(j?'+'+j:'H')+'</b><small>'+time52(r[0])+'</small></button>').join('')
- el('trends56').innerHTML=summary53()
+ el('trends56').innerHTML=summary53();if(mode53===7)show59()
  document.querySelectorAll('#timeline > .switches56 button').forEach((b,j)=>b.classList.toggle('dark',j===(level===10?0:1)))
 }
 function capture56(){

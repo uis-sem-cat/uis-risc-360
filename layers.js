@@ -58,7 +58,7 @@ function boot55(){
 function wmsUrl55(i){
  let [,,g,l]=riskCatalog55[i],s=map.getSize(),factor=Math.min(1.4,1800/Math.max(s.x,s.y)),bounds=map.getBounds()
  let a=L.CRS.EPSG3857.project(bounds.getSouthWest()),b=L.CRS.EPSG3857.project(bounds.getNorthEast())
- let url=mapService55+g+'.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS='+l+'&STYLES=&SRS=EPSG:3857&BBOX='+[a.x,a.y,b.x,b.y].map(Math.round).join(',')+'&WIDTH='+Math.round(s.x*factor)+'&HEIGHT='+Math.round(s.y*factor)+'&FORMAT=image/png&TRANSPARENT=TRUE'
+ let url=wms59(g)+'&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS='+l+'&STYLES=&SRS=EPSG:3857&BBOX='+[a.x,a.y,b.x,b.y].map(Math.round).join(',')+'&WIDTH='+Math.round(s.x*factor)+'&HEIGHT='+Math.round(s.y*factor)+'&FORMAT=image/png&TRANSPARENT=TRUE'
  return {url,bounds}
 }
 function load55(i){
@@ -66,7 +66,7 @@ function load55(i){
  let {url,bounds}=wmsUrl55(i),old=images55.get(i)
  if(old?.url===url&&states55.get(i)!=='error')return
  old?.remove()
- let image=L.imageOverlay(url,bounds,{pane:'riskWms55',opacity:alpha55,zIndex:({3:1,9:2,8:3,6:4,7:5,4:6,5:7})[i],interactive:false})
+ let image=L.imageOverlay(url,bounds,{pane:'riskWms55',opacity:alpha55,zIndex:({3:1,9:2,8:3,6:4,7:5,4:6,5:7})[i]??(i+10),interactive:false})
  image.url=url;images55.set(i,image);states55.set(i,'loading');update55()
  function finish(s){if(images55.get(i)!==image)return;states55.set(i,s);update55()}
  image.on('load',()=>finish('ok')).on('error',()=>finish('error')).addTo(map)
@@ -88,7 +88,7 @@ function update55(){
  el('btn55').innerHTML='<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Capes · '+active55.size+(errors?' · ⚠ '+errors:loads?' …':'')
  el('btn55').classList.toggle('fault55',!!errors)
  el('plants').checked=active55.has(0)&&active55.has(1);el('plants').indeterminate=active55.has(0)!==active55.has(1)
- el('riskStatus55').textContent=errors?errors+' capes sense resposta':loads?'Actualitzant…':[...active55].some(i=>i>2)?'DGPC · ICGC':''
+ el('riskStatus55').textContent=errors?errors+' capes sense resposta':loads?'Actualitzant…':[...active55].some(i=>i>2)?'Cartografia WMS':''
 }
 function toggle55(i,v){
  if(v)active55.add(i);else active55.delete(i)
@@ -102,10 +102,10 @@ function toggle55(i,v){
 }
 function choose55(ids){riskCatalog55.forEach((_,i)=>toggle55(i,ids.includes(i)));pane(6)}
 function riskPanel55(){
- let heads={0:'Indústria química',2:'Nuclear',4:'Radiològic',6:'Mercaderies perilloses',8:'Planificació química'}
- el('side').innerHTML='<h2>Capes de risc</h2>'+btn('Meteo · Vent, temperatura, humitat i radar','pane(2)','dark wide')+'<div class="row switches55">'+btn('Inicial','choose55([0,1,2])')+btn('Transport','choose55([6,7])')+btn('Radiològic','choose55([2,3,4,5])')+btn('Netejar','choose55([])')+'</div><small>Les capes del servei públic envien l’enquadrament del mapa a l’ICGC. Els símbols locals funcionen sense consultar el servei.</small>'+
+ let heads={0:'Indústria química',2:'Nuclear',4:'Radiològic',6:'Mercaderies perilloses',8:'Planificació química',10:'INUNCAT · DGPC / IGN / SNCZI'}
+ el('side').innerHTML='<h2>Capes de risc</h2>'+btn('Meteo · Vent, temperatura, humitat i radar','pane(2)','dark wide')+'<div class="row switches55">'+btn('INUNCAT','flood59()')+btn('Inicial','choose55([0,1,2])')+btn('Transport','choose55([6,7])')+btn('Radiològic','choose55([2,3,4,5])')+btn('Netejar','choose55([])')+'</div><small>Les capes del servei públic envien l’enquadrament del mapa als serveis DGPC, ICGC, IGN o SNCZI. Els símbols locals funcionen sense consultar el servei.</small>'+
  riskCatalog55.map(([title,desc,group,layer],i)=>{
- let v=active55.has(i),legend=i<3?'':'<div class=lg55 id=lg55_'+i+(v?'':' hidden')+'><img loading=lazy alt="Llegenda de '+title+'" src="'+mapService55+group+'.map&version=1.3.0&service=WMS&request=GetLegendGraphic&sld_version=1.1.0&layer='+layer+'&format=image/png&STYLE=default" onerror="this.replaceWith(document.createTextNode(\'Llegenda no disponible\'))"></div>'
+ let v=active55.has(i),legend=i<3?'':'<div class=lg55 id=lg55_'+i+(v?'':' hidden')+'><img loading=lazy alt="Llegenda de '+title+'" src="'+wms59(group)+'&version=1.3.0&service=WMS&request=GetLegendGraphic&sld_version=1.1.0&layer='+layer+'&format=image/png&STYLE=default" onerror="this.replaceWith(document.createTextNode(\'Llegenda no disponible\'))"></div>'
  return (heads[i]?'<div class=tag>'+heads[i]+'</div>':'')+'<label class=line55><input type=checkbox id=layer55_'+i+' '+(v?'checked':'')+' onchange="toggle55('+i+',this.checked)">'+(i<3?small55(i):'')+'<span><b>'+title+'</b><small>'+desc+'</small><small class=status55 id=state55_'+i+'></small></span></label>'+legend+(i===2?'<div class=row>'+btn('Ascó','toggle55(2,true);showNuclear55(0)')+btn('Vandellòs','toggle55(2,true);showNuclear55(1)')+'</div>':'')
  }).join('')+'<label>Opacitat de les capes en línia<input type=range min=20 max=100 value="'+alpha55*100+'" oninput="alpha55=this.value/100;images55.forEach(x=>x.setOpacity(alpha55))"></label><div class=note>Cartografia de planificació. No indica càrregues en trànsit, lectures actuals ni perímetres de l’incident. Una capa buida o sense resposta no exclou el risc.</div><div class=stack>'+btn('Reintentar capes','refresh55()')+link('Visor oficial · DGPC / ICGC',viewer55)+link('Atributs i llegenda · PDF','https://pcivil.icgc.cat/pcivil/v2/resources/pdf/Riscos_tecnologics-atributs_i_descripcio.pdf')+link('Catàleg SEVESO',catalog)+'</div>'
  update55()

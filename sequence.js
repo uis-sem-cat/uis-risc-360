@@ -59,7 +59,7 @@ async function read53(input){
  let frames=groups53(parseKml(t,ref,true)),a=frames[0],b=frames.at(-1),center=L.latLngBounds(a.zones.flatMap(z=>z.rings[0])).getCenter()
  let delta=focusPoint?'\nDistància del punt triat al centre del primer enquadrament: '+(map.distance(focusPoint,center)/1000).toFixed(1)+' km.':''
  if(!confirm((scene.model?'Substituir la sèrie anterior?':'Mostrar aquesta simulació?')+'\n'+ref+'\n'+frames.length+' intervals · '+date53(a.begin)+' – '+date53(b.end)+delta+'\nComprova la ubicació i la vigència.'))return
- scene.model={ref,frames,filename:f.name,imported:now()};record('Importació de model · '+ref+' · '+frames.length+' intervals');frame53=0;pane(3);pickFrame(0,true)
+ scene.model={focus59:focusPoint?.slice(),product59:scene.chem||'',ref,frames,filename:f.name,imported:now()};record('Importació de model · '+ref+' · '+frames.length+' intervals');frame53=0;pane(3);pickFrame(0,true)
  }catch(e){if(input.isConnected)el('import53').textContent=e.message+' Si cal, exporta KML sense comprimir.'}}
 function pickFrame(i,fit=false){if(drawing)return;
  let m=scene.model;if(!m||!el('frames53'))return
