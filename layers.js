@@ -35,6 +35,7 @@ function factory55(){
 }
 function showNuclear55(i){
  if(drawing)return
+ if(view===8){let [name,a,b]=nuclear55[i];if(addMarker67([a,b]))return;choosePoint67([a,b]);map.setView([a,b],11);showNuclear69(i);return}
  let [name,a,b]=nuclear55[i];center52([a,b]);map.setView([a,b],11);pane(6)
  el('side').innerHTML=btn('‹ Totes les capes','pane(6)')+'<h2 style="margin-top:15px">Central nuclear · '+name+'</h2><p>Emplaçament de referència del Mapa de Protecció Civil. El símbol agrupa el complex, sense distingir reactors o estat de servei.</p><div class=note>PENTA · Planificació exterior nuclear. La delimitació publicada no representa contaminació mesurada ni ordres de protecció vigents.</div><div class=stack>'+btn('Mostrar zones PENTA','toggle55(3,true);pane(6)','dark')+btn('Meteo · 8 h','pane(2);hours()')+btn('Consulta SVA radiològica','go(5);clinical(2)')+link('Protecció Civil',viewer55)+link('Estat de les centrals · CSN','https://www.csn.es/estados-operativos-de-centrales-nucleares')+'</div>'
 }
@@ -62,6 +63,7 @@ function wmsUrl55(i){
  return {url,bounds}
 }
 function load55(i){
+ if(view===8&&!incidentMapVisible70())return;
  if(!active55.has(i)||i<3||!map||!el('btn55'))return
  let {url,bounds}=wmsUrl55(i),old=images55.get(i)
  if(old?.url===url&&states55.get(i)!=='error')return
@@ -73,7 +75,7 @@ function load55(i){
  setTimeout(()=>{if(states55.get(i)==='loading')finish('error')},23000)
 }
 function refresh55(){
- clearTimeout(delay55)
+ clearTimeout(delay55);if(view===8&&!incidentMapVisible70())return
  active55.forEach(i=>{if(i>2&&images55.get(i)?.url!==wmsUrl55(i).url)states55.set(i,'loading')})
  update55();delay55=setTimeout(()=>active55.forEach(load55),270)
 }
@@ -88,8 +90,8 @@ function update55(){
  el('btn55').innerHTML='<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Capes · '+active55.size+(errors?' · ⚠ '+errors:loads?' …':'')
  el('btn55').classList.toggle('fault55',!!errors)
  el('plants').checked=active55.has(0)&&active55.has(1);el('plants').indeterminate=active55.has(0)!==active55.has(1)
- if(typeof renderLayers67==='function')renderLayers67();
  el('riskStatus55').textContent=errors?errors+' capes sense resposta':loads?'Actualitzant…':[...active55].some(i=>i>2)?'Cartografia WMS':''
+ if(view===8)updateRiskStates69()
 }
 function toggle55(i,v){
  if(v)active55.add(i);else active55.delete(i)

@@ -48,7 +48,7 @@ function library60(i=0){
  else app.innerHTML=title('Consulta · Unitat d’Intervenció i Suport','Biblioteca',btn('Detectors','go(6)'))+
  (i===0?'<div class=hub60>'+[['Vídeos EPI','Vestit i desvestit · 3 vídeos de la UIS','shield',5],['Procediments UIS','12 PDF · Biocàpsula, EPI, descontaminació i equips','list',2],['Productes químics','FISQ, ONU, CAS i FDS del fabricant','chem',1],['Fonts de consulta','CHEMM, CAMEO, ALOHA i recursos oficials','map',3],['Incendis forestals','INFOCAT, Pla Alfa i Bombers','fire',4]].map(([t,d,k,j])=>btn(icon(k)+'<span><b>'+t+'</b><small>'+d+'</small></span>›',j===4?'openFire60()':'library60('+j+')')).join('')+'</div>'+panel('<h2>Accés ràpid</h2><div class=row>'+btn('Suport vital avançat','go(5)')+btn('Meteo','go(7)')+btn('Plans i avisos','go(0)')+btn('METHANE','methane61()')+'</div>'):
  panel('<h2>'+(i===2?'Procediments UIS':'Fonts de consulta')+'</h2><div class=fields><label>Cerca<input type=search id=search60 oninput="list60()" placeholder="Títol, codi, tema o versió…"></label><label>Àmbit<select id=group60 onchange="list60()"><option value="">Tots els àmbits</option>'+options60()+'</select></label></div>'+
- (i===2?'<p>Documents interns · Consulta la data i comprova la vigència amb la unitat.</p><div id=filters64>'+menu64()+'</div>':'<p>Recursos externs. Alguns són en anglès.</p>')+'<div id=results60></div>'))
+ (i===2?'<p>Documents interns · Cal accés a la plataforma privada.  Consulta la data i comprova la vigència amb la unitat.</p><div id=filters64>'+menu64()+'</div>':'<p>Recursos externs. Alguns són en anglès.</p>')+'<div id=results60></div>'))
  app.querySelector('.heading').insertAdjacentHTML('afterend','<div class="row sub60">'+['Inici','Química','Procediments','Fonts','Vídeos EPI'].map((t,n)=>{let j=n===4?5:n;return btn(t,'library60('+j+')',i===j?'dark':'')}).join('')+'</div>')
  if(i===2){el('results60').insertAdjacentHTML('beforebegin',btn('Vídeos EPI · Vestit i desvestit','library60(5)','primary wide'));list60();refresh60()}
  if(i===3)list60()
@@ -81,17 +81,4 @@ async function read60(j){
  }catch{say('PDF no disponible en aquest navegador')}
 }
 
-const clips63=[['Vestit taronja','4:05',158],['Vestit verd','2:29',94],['Vestit gris','4:52',223]]
-function videos63(){
- return '<p>Escull el vestit i toca el punt de la demostració que vols veure. Els temps són aproximats. Cal connexió.</p><div class="clips63">'+clips63.map(([name,total,sec],i)=>{
- const path=base64UIS+'epi/uis'+(i+1),time=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')
- return '<article><div class="row spread"><h2>'+name+'</h2><b>'+total+'</b></div><video controls playsinline preload="none" id="clip63-'+i+'" aria-label="'+name+' · Vestit i desvestit" poster="'+path+'.jpg" src="'+path+'.mp4" onplay="solo63(this)"></video><div class="parts63">'+btn('Vestit <small>0:00</small>','play63('+i+',0)','dark')+btn('Desvestit <small>'+time+'</small>','play63('+i+','+sec+')','primary')+'</div><a target="_blank" rel="noopener" href="'+path+'.mp4">Obrir el vídeo complet ↗</a></article>'
- }).join('')+'</div><p class=muted>Material de formació UIS · Comprova que el model i el procediment vigent coincideixen amb la demostració.</p>'
-}
-function solo63(v){app.querySelectorAll('video').forEach(other=>{if(other!==v)other.pause()})}
-function play63(i,t){
- const v=el('clip63-'+i)
- solo63(v)
- v.currentTime=t
- v.play().catch(e=>{if(e.name!=='AbortError')say('Comprova la connexió o obre el vídeo complet')})
-}
+function videos63(){return panel('<h2>Vídeos EPI · UIS</h2><p>Els tres vídeos de vestit i desvestit es consulten a la plataforma privada. Cal tenir-hi accés.</p>'+link('Obre la videoteca UIS ↗',base64UIS+'#epi'))}

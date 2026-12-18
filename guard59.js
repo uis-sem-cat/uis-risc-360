@@ -5,7 +5,7 @@ function severity59(r){
  return t.includes('emergencia')?3:t.includes('prealerta')?1:t.includes('alerta')?2:0
 }
 function draw59(){
- fireStatus60();if(typeof renderPlans67==='function')renderPlans67()
+ fireStatus60();if(view===8)renderPlans67()
  let box=el('guard59'),list=el('phases59')
  if(!box)return
  let valid=rows59&&Date.now()-stamp59<600000&&navigator.onLine,summary=valid?rows59.map(r=>r.plaacronim+' · '+r.plafase).join('   /   ')||'Sense fases publicades':'Estat no disponible'

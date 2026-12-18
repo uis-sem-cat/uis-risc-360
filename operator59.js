@@ -12,7 +12,7 @@ function click59(p){
  pointMode59=false;draft59.target=['Punt manual',...p];el('town59').value='';show59();hint();return
  }
  let mode=mode53
- center52(p);pane([2,7,8,9,10].includes(mode)?mode:1)
+ center52(p);pane([2,7,8,9].includes(mode)?mode:1)
 }
 
 function operator59(){

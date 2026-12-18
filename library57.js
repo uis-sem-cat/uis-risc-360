@@ -22,7 +22,7 @@ function guide57(u){
  return '<div class=item><b>ONU '+u+' · GRE 2024</b><p>Transport, fase inicial. Comprova denominació i forma a l’índex groc. Si està ressaltada consulta també les taules verdes segons fuita, dia o nit i condicions. Diferencia incendi de vessament.</p><div class=row>'+link('Índex · p. '+Object.values(pages)[0],pdf+Object.values(pages)[0])+Object.keys(pages).map(g=>link('Guia '+g+' · p. '+(parseInt(g)*2-64),pdf+(parseInt(g)*2-64))).join('')+'</div></div>'
 }
 function library57(){
- app.innerHTML=title('Risc químic · OIT / OMS','Biblioteca',btn('BDLEP INSST','BDLEP65.open()')+btn('Detectors','go(6)'))+'<div class="lib57"><div>'+panel('<label>Nom, sinònim, ONU, CAS o FISQ<input type=search id=q57 oninput="find57()" placeholder="Clor, pastilles, 1017…"></label><div class=row>'+['Clor','Amoníac','HF','Pastilles'].map((n,j)=>btn(n,'card57('+[0,1,8,75][j]+')')).join('')+'</div><p id=count57 class=muted></p><div id=list57></div>')+'</div><div id=card57>'+panel('<h2>Consulta ràpida</h2><p>Índex de 1.699 fitxes internacionals FISQ amb denominacions originals en castellà. Els 77 registres locals tenen el nom en català, CAS i, quan consta, ONU. Cerca per nom o sinònim.</p><p>Per consultar una guia de transport escriu ONU i quatre xifres. Per cercar una fitxa concreta escriu FISQ i el número.</p><p>Les fitxes externes necessiten connexió. Confirma la formulació exacta a la FDS del proveïdor.</p>'+link('INSST · FISQ','https://www.insst.es/documentacion/colecciones-tecnicas/fisq'))+'</div></div>'
+ app.innerHTML=title('Risc químic · OIT / OMS','Biblioteca',btn('BDLEP INSST','BDLEP65.open()')+btn('Detectors','go(6)'))+'<div class="lib57"><div>'+panel('<label>Nom, sinònim, ONU, CAS o FISQ<input type=search id=q57 oninput="find57()" placeholder="Clor, pastilles, 1017…"></label><div class=row>'+['Clor','Amoníac','HF','Pastilles'].map((n,j)=>btn(n,'card57('+[0,1,8,75][j]+')')).join('')+'</div><p id=count57 class=muted></p><div id=list57></div>')+'</div><div id=card57>'+panel('<h2>Consulta ràpida</h2><p>1.699 fitxes internacionals en castellà. Cerca per nom o sinònim. Els 77 registres locals també inclouen CAS i, quan consta, ONU.</p><p>Per consultar una guia de transport escriu ONU i quatre xifres. Per cercar una fitxa concreta escriu FISQ i el número.</p><p>Les fitxes externes necessiten connexió. Confirma la formulació exacta a la FDS del proveïdor.</p>'+link('INSST · FISQ','https://www.insst.es/documentacion/colecciones-tecnicas/fisq'))+'</div></div>'
  find57()
 }
 function find57(limit=30){
@@ -30,12 +30,13 @@ function find57(limit=30){
  let rows=entries57.map((o,i)=>i).filter(i=>{let o=entries57[i];return only?o.k===id:un?o.u?.startsWith(id):o.q.includes(id)||o.k===id})
  if(id)rows.sort((a,b)=>{let rank=o=>o.u===id||o.c===id||norm(o.name)===id||norm(cards57[o.k]?.[0]||'')===id?0:norm(o.name).startsWith(id)?1:2;return rank(entries57[a])-rank(entries57[b])})
  el('count57').textContent=rows.length+' resultats · '+Object.keys(gre57).length+' codis ONU indexats'
- el('list57').innerHTML=(!only&&/^\d{4}$/.test(id)?guide57(id):'')+rows.slice(0,limit).map(i=>{let o=entries57[i];return btn('<span>'+esc(o.name)+'<small>'+[o.u&&o.u!=='—'?'ONU '+o.u:'',o.k!=='-'?'FISQ '+o.k:'',care57[i]?'Assistència ampliada':i>=chemicals.length?'Nom original FISQ':''].filter(Boolean).join(' · ')+'</small></span>›','card57('+i+')','result57')}).join('')+(rows.length>limit?btn('Mostra’n més','find57('+(limit+50)+')','wide'):'')
+ el('list57').innerHTML=(!only&&/^\d{4}$/.test(id)?guide57(id):'')+rows.slice(0,limit).map(i=>{let o=entries57[i];return btn('<span>'+esc(o.name)+'<small>'+[o.u&&o.u!=='—'?'ONU '+o.u:'',o.k!=='-'?'FISQ '+o.k:'',care57[i]?'Assistència ampliada':''].filter(Boolean).join(' · ')+'</small></span>›','card57('+i+')','result57')}).join('')+(rows.length>limit?btn('Mostra’n més','find57('+(limit+50)+')','wide'):'')
  if(id)el('card57').innerHTML=panel('<h2>Selecciona una fitxa</h2><p>Comprova la forma i la concentració. Si no hi ha coincidències, prova el nom en castellà o el número FISQ.</p>')
 }
 function use57(i,record){
+ if(view===8){selectProduct67(i);if(modal.open)modal.close();return}
  let o=entries57[i],name=chemicals[i]?.join(' · ')||o.name+' · FISQ '+o.k
- owner56=scratch;chemical56=name;if(incident66){draft67.product={i,name:o.name,onu:o.u,cas:o.c};start66();return}let p=scene===owner56&&focusPoint?.slice();go(2);if(p)center52(p);pane(7)
+ owner56=scratch;chemical56=name;let p=scene===owner56&&focusPoint?.slice();go(2);if(p)center52(p);pane(7)
 }
 function card57(i){
  let {name,u,c,k}=entries57[i],a=care57[i],keys=[k,...({8:['0283'],21:['1119'],36:['0084','0085','0086'],62:['0695']}[i]||[])].filter(x=>cards57[x])

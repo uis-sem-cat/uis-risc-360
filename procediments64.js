@@ -1,4 +1,4 @@
-const base64UIS='./'
+const base64UIS='https://uis-risc-360-v51.captivatingwalnut64.chatgpt.site/'
 const originals64=[
  [3,'Biocàpsula · Aïllament de transport de pressió negativa','biocapsula',14,'09/2022','N100.U00.0.D3.00150','capsula aislamiento presion negativa transport infecciosos'],
  [3,'Transport de pacients infecciosos d’alt risc','transport',7,'07/2021','v02','trasllat traslado enfermedades malalties infeccioses hcid'],
