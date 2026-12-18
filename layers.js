@@ -88,6 +88,7 @@ function update55(){
  el('btn55').innerHTML='<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Capes · '+active55.size+(errors?' · ⚠ '+errors:loads?' …':'')
  el('btn55').classList.toggle('fault55',!!errors)
  el('plants').checked=active55.has(0)&&active55.has(1);el('plants').indeterminate=active55.has(0)!==active55.has(1)
+ if(typeof renderLayers67==='function')renderLayers67();
  el('riskStatus55').textContent=errors?errors+' capes sense resposta':loads?'Actualitzant…':[...active55].some(i=>i>2)?'Cartografia WMS':''
 }
 function toggle55(i,v){

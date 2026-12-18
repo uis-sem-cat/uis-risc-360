@@ -96,3 +96,77 @@ body:has(#desk) main{width:96%;max-width:1550px;margin:12px auto}.top51{margin:0
 .docs64 a{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f4f7f9;color:#10283c;text-decoration:none;padding:14px;border:1px solid #d6e0e6;border-radius:12px}
 .docs64 small,.docs64 strong{display:block}.docs64 strong{margin:5px 0}.docs64 small{color:#465f70}.docs64 b{white-space:nowrap;font-size:13px;background:#ffe91a;border-radius:8px;padding:8px}
 .docs64 a:hover,.docs64 a:focus-visible{border-color:#10283c}
+
+.incidentButton67{background:#a71920!important;color:#fff!important;font-weight:850;font-size:15px!important;min-height:44px!important;border:1px solid #781014!important}
+.incident67 h3{margin-top:20px;border-bottom:1px solid #d5e0e5;padding-bottom:8px}.incident67 button,.incident67 select,.incident67 input:not([type=checkbox]){min-height:44px}.incident67 textarea{min-height:58px}.risk67{display:flex;align-items:center;gap:8px;padding:8px 0}.risk67 input{height:20px;width:20px}.risk67 span{width:12px;height:12px;border-radius:4px}.mark67{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:2px solid white;color:white;background:#12354c;font-weight:800;box-shadow:0 1px 5px #0005}.incident67 .overflow57{max-height:300px}.incident67 .note{border-left:4px solid #bf8a00}.incident67 #placeResults67 button{width:100%;margin:3px 0;text-align:left}.incident67 #layerGroups67 small{display:block;overflow-wrap:anywhere}
+
+/* V68 · Organització visual UIS. Colors de navegació, no nivells de perill. */
+:root{--surface68:#f2f5f8;--ink68:#17344b;--stroke68:#d4dfe8}
+body{background:var(--surface68)}
+#nav button{position:relative;min-width:0;white-space:nowrap;--nav68:#b5c5d1;border-bottom:3px solid transparent}
+#nav button:nth-child(1){--nav68:#ffb5b5}#nav button:nth-child(2){--nav68:#b8d7f0}#nav button:nth-child(3){--nav68:#ffcd9d}#nav button:nth-child(4){--nav68:#94d9c8}#nav button:nth-child(5){--nav68:#96d6fa}#nav button:nth-child(6){--nav68:#dcc6ff}#nav button:nth-child(7){--nav68:#91ddc7}#nav button:nth-child(8){--nav68:#bcd5ef}#nav button:nth-child(9){--nav68:#ffdb91}
+#nav button svg{color:var(--nav68)}#nav button.on{border-bottom-color:#ffe91a}
+#nav button.on svg{color:#ffe91a}
+#mapTools68{border-bottom:1px solid var(--stroke68);background:#f7f9fb;flex-shrink:0}
+#mapTools68>summary{cursor:pointer;padding:11px 15px;font-size:13px;font-weight:720;color:#405c70;list-style-position:inside}
+#mapTools68[open]>summary{border-bottom:1px solid var(--stroke68)}
+#sections button{border-bottom:2px solid #dfe7ed}
+#sections button.on{border-bottom-color:#c39b00}
+.top51 button.flood68{background:#e5f1ff;border-color:#accbe9;color:#175d9a}
+.top51 button.fire68{background:#fff0df;border-color:#edc39a;color:#a33e12}
+.top51 button.weather68{background:#e5f7fc;border-color:#a6d7e8;color:#105875}
+.incidentLayout68 #side{background:#eff3f7;padding:12px}
+.incidentHead68{padding:7px 3px 13px}.incidentHead68 h2{margin:0 0 6px;font-size:23px;letter-spacing:-.4px}.incidentHead68 p{margin:0;color:#526879;font-size:14px}
+.incident67 .module68{--accent:#455e76;--tint:#eaf0f6;background:#fff;border:1px solid #d7e2ea;border-radius:12px;box-shadow:0 2px 6px #16334b0a;overflow:hidden;margin:0 0 10px}
+.incident67 .module68.focus68{--accent:#314b62;--tint:#eaf0f6}
+.incident67 .module68.meteo68{--accent:#146b95;--tint:#e4f3fc}
+.incident67 .module68.risks68{--accent:#a75a15;--tint:#fff0dd}
+.incident67 .module68.chemical68{--accent:#67459d;--tint:#f0e9fa}
+.incident67 .module68.resources68{--accent:#08746b;--tint:#e2f5f0}
+.incident67 .module68.methane68{--accent:#a82031;--tint:#fce8ec}
+.incident67 .module68.report68{--accent:#496175;--tint:#eaf0f6}
+#side .module68>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;padding:14px 12px;border-left:5px solid var(--accent);color:var(--accent);background:var(--tint);font-size:16px;line-height:1.35;min-height:51px;box-sizing:border-box}
+#side .module68>summary::-webkit-details-marker{display:none}
+#side .module68>summary::after{content:"";width:9px;height:9px;flex-shrink:0;border-bottom:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);margin-right:4px;transition:transform .15s}
+#side .module68[open]>summary::after{transform:rotate(225deg)}
+#side .module68>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.moduleBody68{padding:12px}
+.moduleBody68>p:first-child{margin-top:0}
+.moduleBody68>label{display:block;margin:10px 0 6px;color:#243f52;font-weight:650;font-size:13px}
+.moduleBody68>label input,.moduleBody68>label textarea,.moduleBody68>label select{margin-top:6px;max-width:100%;font-size:16px}
+.moduleBody68 .row>button,.moduleBody68 .row>.btn{flex:1 1 124px;white-space:normal;text-align:center;line-height:1.25}
+.moduleBody68 .row>.primary{background:var(--accent);border-color:var(--accent);color:white}
+.incident67 .module68 h3{font-size:15px;margin-top:16px}
+.incident67 #point67 .muted{margin:5px 0}
+.incident67 #placeResults67:empty,.incident67 #products67:empty,.incident67 #markers67:empty{display:none}
+#side .riskCard68{border:1px solid #d9e3eb;border-left:4px solid var(--risk);margin-bottom:9px;padding:8px 10px;background:#fff;border-radius:8px}
+.riskCard68 .risk67{margin:0;min-height:42px;padding:0;cursor:pointer}
+.riskCard68 .risk67 b{font-size:14px;line-height:1.35;flex:1}
+.riskCard68 .risk67 b small{font-weight:500;color:#526678;font-size:12px}
+.riskCard68 .risk67 input{flex:none;accent-color:var(--risk);order:3;margin-left:auto}
+.riskCard68 .risk67 span{height:13px;width:13px;flex:none}
+.riskCard68>small{color:#4d6273;font-size:12px;line-height:1.4;padding-bottom:4px}
+.meteo68 .read56{background:#164f6c}.meteo68 .stats56 div{background:#236481}.meteo68 .rad56{margin-top:14px}
+.meteo68 .t57 th{background:#1b5979}.meteo68 .t57 td,.meteo68 .t57 th{padding:8px 6px;font-size:12px}.meteo68 .t57{min-width:530px}
+.module68 .muted,.module68 small{line-height:1.44}
+.methane68 textarea,.report68 textarea{resize:vertical;min-height:72px}
+.incident67 .note{border-left-color:#c18c24;background:#fff7e2}
+.hub60 button{border-left:5px solid var(--hub68,#526c83);background:var(--hubBg68,#fff);transition:box-shadow .15s}
+.hub60 button:nth-child(1){--hub68:#2c607f;--hubBg68:#edf5fa}
+.hub60 button:nth-child(2){--hub68:#08746b;--hubBg68:#e7f6f2}
+.hub60 button:nth-child(3){--hub68:#67459d;--hubBg68:#f1ebfa}
+.hub60 button:nth-child(4){--hub68:#496175;--hubBg68:#f1f5f8}
+.hub60 button:nth-child(5){--hub68:#a75a15;--hubBg68:#fff1e0}
+.hub60 button svg{background:white!important;color:var(--hub68)!important}
+.hub60 button b{color:var(--hub68)}
+.docs64 a{border-left:4px solid #168076}
+.lib57 #card57 .panel h3{border-left:4px solid #67459d;padding:7px 10px;background:#f3eef9;border-radius:3px}
+.bdlep68 .item{border-left:4px solid #67459d;padding:13px;background:#f8f5fc;border-radius:8px;margin:9px 0}
+.bdlep68 h2,.bdlep68 h3{border-left:4px solid #67459d;padding:8px 10px;background:#f1ebfa;border-radius:5px}
+@media(min-width:901px){#desk.incidentLayout68{grid-template-columns:minmax(0,1.35fr) minmax(410px,1fr)}}
+@media(max-width:900px){#desk.incidentLayout68 #canvas{position:relative;top:auto;height:39dvh;min-height:245px;z-index:auto}#desk.incidentLayout68 #side{max-height:none;overflow:visible}.incidentLayout68 #dock{overflow:visible}.moduleBody68{padding:13px}#desk.incidentLayout68{height:auto;min-height:0}#nav{overflow-x:auto;justify-content:flex-start}#nav button{flex:0 0 auto;min-width:66px;padding:9px 8px}}
+@media(max-width:400px){.incidentLayout68 #side{padding:8px}.moduleBody68{padding:10px}.incidentHead68 h2{font-size:21px}}
+.bdlepRecord68 summary{cursor:pointer;color:#54358c;padding:8px 0}
+.bdlepRecord68 summary small{display:block;color:#526678;margin:3px 0 0 16px}
+.bdlepRecord68 dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 10px;margin:12px 0;font-size:14px}
+.bdlepRecord68 dd{color:#152f43}.bdlepRecord68 dt{color:#44576b;border-bottom:1px solid #e4dff0}.bdlepRecord68 dd{border-bottom:1px solid #e4dff0}

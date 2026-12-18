@@ -9,7 +9,8 @@ function go(i=2,j=0){
  drawing=false;wxSeq++;geo++
  if(map){lastView61=[map.getCenter(),map.getZoom()];map.remove();map=null;pin=null}
  view=i;tab=j
- el('nav').innerHTML=[[2,'map','Mapa'],[0,'shield','Plans'],[1,'list','Zones'],[7,'wind','Meteo'],[3,'chem','Biblioteca'],[5,'cross','SVA'],[6,'wave','Detectors'],[4,'tools','Fonts']].map(([n,k,t])=>btn(icon(k)+t,'go('+n+')',n===i?'on':'')).join('')
+ el('nav').innerHTML=[[8,'shield','Incident'],[2,'map','Mapa'],[0,'shield','Plans'],[1,'list','Zones'],[7,'wind','Meteo'],[3,'chem','Biblioteca'],[5,'cross','SVA'],[6,'wave','Detectors'],[4,'tools','Fonts']].map(([n,k,t])=>btn(icon(k)+t,'go('+n+')',n===i?'on':'')).join('')
+ if(i===8){view=2;start66();return}
  if(i===1||i===2){spatial();if(i===1)pane(3)}
  else if(i===3||i===4)library60(i===4?3:j)
  else if(i===5)clinical(j)

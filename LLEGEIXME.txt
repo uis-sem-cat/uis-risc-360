@@ -1,0 +1,14 @@
+UIS RISC 360 · V68 · Pilot intern
+Material intern. Lliura únicament a personal autoritzat per un canal corporatiu restringit.
+El paquet no inclou autenticació. No publicar en allotjament obert ni repositoris públics.
+
+Configuració per a Sistemes
+1. Desplegar només el contingut de web/ en un origen HTTPS nou i dedicat, sense memòries cau ni service workers anteriors. Conservar les rutes relatives i configurar index.html com a inici. No cal compilació. El pilot intern no activa memòria cau de l’aplicació.
+2. Exigir identitat corporativa i pertinença al grup autoritzat de UIS i comandaments en cada petició, incloses rutes directes a PDF, imatges i vídeos. Denegar per defecte. Desactivar llistat de directoris i accés directe a l’origen. Aplicar Cache-Control: private, no-store. L’autorització no impedeix que un usuari autoritzat en desi còpies.
+3. Servir MP4 com a video/mp4 amb suport Range i respostes 206, PDF com a application/pdf i manifest.webmanifest com a application/manifest+json. Mantenir la sessió en obrir PDF i vídeos. Revisar l’accés des de dades mòbils i xarxa corporativa segons les polítiques del SEM.
+4. Revisar amb Seguretat i Protecció de Dades els serveis externs abans del pilot. Les consultes meteorològiques envien coordenades a Open-Meteo. Els mapes i capes també poden revelar l’àrea consultada. Revisar els dominis del codi i aprovar o restringir cada servei. No introduir dades de pacients. Validar els continguts, els drets dels vídeos i la vigència clínica i documental abans de l’ús assistencial.
+5. Provar amb compte autoritzat, compte aliè al grup i sessió tancada des d’iPhone, iPad i Android. Verificar inici, #epi, #procediments, els 12 PDF, els tres vídeos, salts de reproducció, mapes i meteorologia. Comprovar denegació d’enllaços directes sense permisos, després de la baixa i després de tancar sessió. Provar l’accés des de fora de la base. Distribuir només l’enllaç corporatiu definitiu.
+6. Els arxius multimèdia són dins de web/epi/ i web/procediments/. El llistat SHA256 permet verificar la còpia. No servir el ZIP ni aquest document.
+7. BDLEP: vegeu BDLEP_LLEGEIXME.txt. No es restableix la memòria cau de contingut privat. La consulta sense connexió és una exportació independent amb dades públiques.
+8. Gestió d’incidents: historial exclusivament local i voluntari. No introduir dades de pacients ni publicar documents interns. Els colors de la interfície no són nivells de perill.
+9. Interfície V68 en català. Els documents originals i les dades de tercers es mantenen en la llengua original.

@@ -1,0 +1,40 @@
+UIS RISC 360 V68 — Integració documental BDLEP · 18/12/2026
+
+BASE I ABAST
+La biblioteca conserva les sis fitxes inicials LEP 2026 de la V65, amb CAS, CE,
+valors i unitats VLA, VLB si consta, notes, any d’actualització quan consta,
+enllaç individual i data de consulta 18/12/2026.
+La presentació és en català; els valors numèrics i les unitats no s’alteren.
+Els CSV importats conserven els camps i registres originals.
+No s’afegeixen xifres AEGL, ERPG o IDLH als valors INSST ni s’utilitzen per
+calcular zones. Es proporcionen enllaços independents de consulta.
+
+FONT I ACTUALITZACIÓ
+L’INSST va anunciar el 15/12/2026 una nova aplicació amb exportació CSV des de
+la vista de taula.
+Cercador: https://www.insst.es/documentacion/material-normativo/limites-de-exposicion-profesional-lep/buscador-valores-limite
+Anunci: https://www.insst.es/noticias-insst/renovamos-la-aplicacion-bdlep-2026
+Avís legal: https://www.insst.es/informacion-general/aviso-legal
+El cercador va mostrar 874 agents, però no es va obtenir un CSV descarregable.
+No es va localitzar cap API pública documentada; no s’utilitzen serveis interns
+ni adreces suposades. Reutilització subjecta a condicions de l’INSST: conservar
+sentit, atribució, dates i metadades quan constin; no insinuar aval institucional.
+Cal revisar les condicions particulars per a l’ús corporatiu amb Sistemes/PRL.
+
+ÚS
+Biblioteca > Productes químics > BDLEP INSST; cerca per agent o CAS exacte.
+Per ampliar la còpia: descarrega el CSV oficial sense filtres, revisa condicions
+i metadades, importa’l, comprova les columnes, l’edició i la vista prèvia,
+confirma i desa. El mòdul conserva els camps i files del CSV original i
+permet descarregar-ne el contingut. Una importació nova substitueix l’anterior
+al navegador; conserva tots dos arxius originals.
+El format real d’exportació massiva no es va poder provar. Si no es reconeix
+la capçalera, la importació no s’activa. Cal comprovar-ho amb el CSV real.
+Es mostra un avís de revisió passats 30 dies des de consulta/importació.
+No hi ha sincronització automàtica de valors ni actualització en segon pla.
+Es pot exportar un HTML autocontingut només amb dades públiques per consultar
+sense xarxa. A iOS, cal provar l’obertura des d’Arxius amb navegador compatible;
+la vista ràpida pot no executar la cerca interactiva.
+La còpia local depèn de l’emmagatzematge del navegador. La consulta sense xarxa
+independent no ha d’incorporar dades privades. Els criteris clínics i operatius
+no s’han canviat.

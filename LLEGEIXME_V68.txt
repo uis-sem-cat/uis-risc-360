@@ -1,0 +1,56 @@
+UIS RISC 360 V68 · 18/12/2026
+Paquet web de proves per a GitHub. Base: UIS V67.
+Interfície pròpia en català, organitzada en panells plegables i codis de color.
+Les denominacions originals FISQ, els CSV oficials i els documents i recursos
+externs conserven l’idioma d’origen per preservar-ne la identificació i traçabilitat.
+No conté els PDF ni els vídeos privats del paquet de desplegament intern.
+
+NOVETATS I ÚS
+• Pantalla inicial Gestió de l’incident. En tocar el mapa, consulta meteorologia
+  (Open-Meteo: model, no observació), vent, previsió a +2,+4,+6,+8 h, radar recent
+  i referències ICGC per adreça/PK. Actualització automàtica cada 5 minuts amb
+  pantalla activa. En cas d’error, la darrera consulta del mateix punt es marca
+  com a no vigent.
+• Panells de localització, meteorologia (blau), cartografia de riscos (taronja),
+  biblioteca química (violeta), zonificació i recursos (verd blavós), METHANE
+  (granat) i notes, informe i historial (gris pissarra). Els colors són de
+  navegació, no nivells de perill operatiu.
+• Selector INFOCAT (taronja), INUNCAT (blau), PLASEQCAT/PLASEQTA (violeta),
+  TRANSCAT (marró) i RADCAT (ocre). La cartografia manté la simbologia oficial.
+  INFOCAT consulta les capacitats WMS ICGC publicades. Si no respon o no anuncia
+  EPSG:3857, ofereix accés al visor oficial.
+• CECAT: fases regionals publicades. Indústries SEVESO properes i distància
+  en línia recta; no implica afectació territorial ni intersecció.
+• Cerca química per nom/ONU/CAS; biblioteca BDLEP, EPI, descontaminació,
+  assistència, antídots i detectors existents.
+• Dibuix i importació de perímetres (sense ploma automàtica validada), recompte
+  de població segons contorns existents i marcadors de recursos.
+• Formulari METHANE, notes, informe HTML en català i exportació JSON d’historial.
+  Desament local voluntari; no incloure dades personals ni de pacients.
+  No és un expedient clínic ni un sistema d’emmagatzematge corporatiu.
+
+FONTS
+Open-Meteo: https://open-meteo.com/en/docs
+ICGC: https://www.icgc.cat/es/Herramientas-y-visores/Herramientas/Geocodificador-ICGC
+WMS INFOCAT: https://catalegs.ide.cat/geonetwork/geonetwork/api/records/risc-incendis-forestals-wms?language=spa
+Mapa DGPC: https://pcivil.icgc.cat/pcivil/v2/index.html
+Meteocat: https://www.meteo.cat/observacions/radar/
+BDLEP: https://www.insst.es/documentacion/material-normativo/limites-de-exposicion-profesional-lep/buscador-valores-limite
+BDLEP conserva sis fitxes inicials; cal el CSV oficial complet per ampliar-la.
+
+INSTAL·LACIÓ
+Descomprimeix el ZIP i puja'n el contingut a una branca nova de proves del
+repositori (no hi pugis el ZIP). Mantén l’estructura dels arxius i carpetes.
+Si utilitzes GitHub Pages, configura la branca de proves. Verifica-ho abans de
+fusionar-la. La versió interna separada inclou materials corporatius; no la
+pugis a un repositori públic. Cal allotjament HTTPS autenticat i control d’accés.
+Revisa les llicències i condicions dels serveis per a ús institucional.
+
+COMPROVACIONS
+Comprovacions de sintaxi JS, generació de panells i proves unitàries de les
+funcions de coordenades, meteorologia, grups de capes i importació de CSV.
+No s’ha provat el desplegament real, les respostes WMS/ICGC/Open-Meteo en directe
+ni el funcionament a iOS. Les capes, el radar i la geocodificació depenen de la
+connectivitat i disponibilitat del servei. No s’han modificat criteris clínics
+ni de zonificació. No utilitzar com a criteri autònom en intervencions reals.
+No s’ha publicat ni modificat GitHub. Conserva la V67 per poder tornar-hi.
