@@ -1,0 +1,48 @@
+UIS RISC 360 V65 — Integración documental BDLEP · 18/12/2026
+
+BASE Y ALCANCE
+La V65 conserva el código de la V64. La cartografía Esri/ArcGIS, meteorología,
+detectores, fichas, protocolos y cálculos de zonificación no se modifican.
+La interfaz nueva está en castellano; se conserva el idioma de la V64 anterior (catalán).
+Se han incorporado seis fichas oficiales LEP 2026 como selección parcial, con
+CAS, CE, valores y unidades de VLA, VLB si consta, notas, año de actualización
+cuando figura, enlace individual y fecha de consulta 18/12/2026.
+No se añaden cifras de AEGL, ERPG o IDLH a los datos del INSST ni se usan para
+calcular zonas. Se ofrecen enlaces de consulta independientes.
+
+FUENTE Y ACTUALIZACIÓN
+El INSST anunció el 15/12/2026 una nueva aplicación con exportación CSV desde la vista tabla.
+Buscador oficial: https://www.insst.es/documentacion/material-normativo/limites-de-exposicion-profesional-lep/buscador-valores-limite
+Anuncio: https://www.insst.es/noticias-insst/renovamos-la-aplicacion-bdlep-2026
+Aviso legal: https://www.insst.es/informacion-general/aviso-legal
+El buscador mostró 874 agentes, pero no se obtuvo un CSV descargable en la sesión.
+No se localizó API pública documentada; no se usan servicios internos ni endpoints supuestos.
+Reutilización sujeta a las condiciones del INSST: conservar sentido, atribución,
+fechas y metadatos cuando consten, no insinuar respaldo institucional; revisar
+condiciones particulares y aplicabilidad para el uso corporativo con Sistemas/PRL.
+
+USO
+Biblioteca > Química > BDLEP INSST; elegir agente o CAS exacto.
+Para ampliar la copia: descargar el CSV oficial sin filtros, revisar sus
+condiciones y metadatos, importarlo, comprobar columnas y edición, revisar la
+vista previa, confirmar y guardar. El módulo conserva los campos y filas del CSV,
+sin conversiones automáticas, y ofrece descargar su contenido. Una importación
+nueva reemplaza la anterior en ese navegador; conserva ambos archivos originales.
+El formato real de exportación masiva no pudo probarse: si el encabezado
+no se reconoce, no se activa la importación. Revisar con el archivo real.
+Un aviso de revisión aparece tras 30 días de la consulta/importación. No hay
+sincronización automática de valores ni actualizaciones en segundo plano.
+Puede exportarse un HTML autocontenido solo con datos públicos para consultar
+sin red. En iOS probar su apertura desde Archivos con un navegador compatible;
+la vista rápida de Archivos puede no ejecutar la búsqueda interactiva.
+La copia local del CSV depende del almacenamiento del navegador. La consulta
+offline independiente no debe incorporar datos privados de intervención.
+No se han modificado criterios operativos o clínicos.
+
+PRUEBAS
+Sintaxis JavaScript y pruebas unitarias: correcto (separadores CSV ; , tabulador,
+comillas, saltos de línea, búsqueda CAS exacta, valores iniciales y errores).
+Comparación del paquete V64: archivos operativos y multimedia intactos.
+No se pudo ejecutar Chromium local por ausencia de binario funcional. No se
+ha probado en iPhone/iPad ni conectado al repositorio GitHub. Revisar antes
+del despliegue. Mantener el V64 como versión de retorno.
