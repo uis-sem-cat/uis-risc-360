@@ -34,7 +34,7 @@ function start(i){
 }
 function planMap61(i){
  go(2)
- if(i===3)return flood59()
+ if(i===3)return flood59(true)
  if(i===4){preset59([]);openFire60();return}
  if(i===5)return choose55([2,3,4,5])
  if(i===2)return choose55([6,7])

@@ -38,7 +38,7 @@ function mount59(){
  window.addEventListener('online',check59);window.addEventListener('offline',draw59)
 }
 function guardHome59(){
- app.insertAdjacentHTML('afterbegin',panel('<div class="row spread"><h2>Situació de guàrdia</h2>'+link('Dades obertes · DGPC',cecat59)+'</div><div id=phases59></div><div class="row actions59">'+btn('Vent i població','go(2);pane(7)','primary')+btn('INUNCAT · Aigua','go(2);flood59()')+btn('INFOCAT · Incendi','openFire60()')+link('Previsió i avisos','https://www.meteo.cat/prediccio/general/')+'</div>'))
+ app.insertAdjacentHTML('afterbegin',panel('<div class="row spread"><h2>Situació de guàrdia</h2>'+link('Dades obertes · DGPC',cecat59)+'</div><div id=phases59></div><div class="row actions59">'+btn('Vent i població','go(2);pane(7)','primary')+btn('INUNCAT · Aigua','go(2);flood59(true)')+btn('INFOCAT · Incendi','openFire60()')+link('Previsió i avisos','https://www.meteo.cat/prediccio/general/')+'</div>'))
  if(rows59||stamp59)draw59();else el('phases59').textContent='Consultant les fases publicades…'
  check59()
 }
@@ -60,12 +60,21 @@ function preset59(ids){
  if(drawing)return
  riskCatalog55.forEach((v,i)=>toggle55(i,ids.includes(i)))
 }
-function flood59(){
+// The INUNCAT family includes every water layer, including optional coastal and return-period layers.
+const waterIds59=water59.map((_,j)=>j+10),waterDefault59=[10,14,16];
+function waterActive59(){return waterIds59.some(i=>active55.has(i))}
+function setWaterPreset59(ids){if(drawing)return say('Acaba el dibuix');waterIds59.forEach(i=>toggle55(i,ids.includes(i)))}
+function setWaterActive59(on){if(drawing)return say('Acaba el dibuix');if(on){if(!waterActive59())setWaterPreset59(waterDefault59)}else setWaterPreset59([])}
+function floodButton59(label='INUNCAT'){let on=waterActive59();return '<button type=button class="'+(on?'floodActive71':'')+'" data-inuncat-toggle="'+label+'" aria-pressed="'+on+'" onclick="flood59()">'+label+(on?' · Retira':'')+'</button>'}
+function updateFloodButtons59(){let on=waterActive59();document.querySelectorAll('[data-inuncat-toggle]').forEach(b=>{b.classList.toggle('floodActive71',on);b.setAttribute('aria-pressed',String(on));b.textContent=b.dataset.inuncatToggle+(on?' · Retira':'')})}
+function flood59(force){
  if(drawing)return say('Acaba el dibuix')
- preset59([10,14,16]);pane(8)
+ let on=typeof force==='boolean'?force:!waterActive59()
+ setWaterActive59(on)
+ if(on)pane(8)
 }
 function hydro59(){
- el('side').innerHTML='<div class=tag>INUNCAT · Planificació</div><h2>Rius i inundabilitat</h2>'+context56()+radarTools()+'<div class="row actions59">'+btn('Previsió i capes meteo','weatherMap59()','primary')+btn('Sectoritzar','sector59()')+btn('Població','pane(4)')+'</div><p>Tria un punt al mapa per consultar-hi la previsió. Revisa cabals, accessos i rutes alternatives amb comandament.</p><div class=row>'+link('Cabals · ACA','https://aca.gencat.cat/ca/laigua/consulta-de-dades/aplicacions-interactives/')+link('Trànsit','https://mct.gencat.cat/')+link('Visor DGPC',viewer55)+'</div><h3>Capes d’aigua</h3><div class="row actions59">'+btn('Rius i punts','flood59()')+[10,100,500].map((t,j)=>btn('T'+t,'preset59(['+(11+j)+',14,16]);pane(8)')).join('')+btn('Retirar aigua','water59.forEach((_,j)=>toggle55(j+10,false))')+'</div><small>Els períodes de retorn són estadístics. No indiquen la inundació actual. Sense cobertura o amb error, el risc és desconegut.</small>'+water59.map(([title,desc,g,l],j)=>{
+ el('side').innerHTML='<div class=tag>INUNCAT · Planificació</div><h2>Rius i inundabilitat</h2>'+context56()+radarTools()+'<div class="row actions59">'+btn('Previsió i capes meteo','weatherMap59()','primary')+btn('Sectoritzar','sector59()')+btn('Població','pane(4)')+'</div><p>Tria un punt al mapa per consultar-hi la previsió. Revisa cabals, accessos i rutes alternatives amb comandament.</p><div class=row>'+link('Cabals · ACA','https://aca.gencat.cat/ca/laigua/consulta-de-dades/aplicacions-interactives/')+link('Trànsit','https://mct.gencat.cat/')+link('Visor DGPC',viewer55)+'</div><h3>Capes d’aigua</h3><div class="row actions59">'+btn('Rius i punts','setWaterPreset59([10,14,16]);pane(8)')+[10,100,500].map((t,j)=>btn('T'+t,'setWaterPreset59(['+(11+j)+',14,16]);pane(8)')).join('')+btn('Retira INUNCAT','setWaterActive59(false)')+'</div><small>Els períodes de retorn són estadístics. No indiquen la inundació actual. Sense cobertura o amb error, el risc és desconegut.</small>'+water59.map(([title,desc,g,l],j)=>{
  let i=j+10,on=active55.has(i)
  return '<label class=line55><input type=checkbox id=layer55_'+i+' '+(on?'checked':'')+' onchange="toggle55('+i+',this.checked)"><span><b>'+title+'</b><small>'+desc+'</small><small id=state55_'+i+'></small></span></label><div id=lg55_'+i+(on?'':' hidden')+'>'+link('Llegenda',wms59(g)+'&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetLegendGraphic&LAYER='+l+'&FORMAT=image/png')+'</div>'
  }).join('')+'<label>Opacitat<input type=range min=15 max=100 value="'+alpha55*100+'" oninput="alpha55=this.value/100;images55.forEach(x=>x.setOpacity(alpha55))"></label>'+btn('Reintentar capes','refresh55()')+'<p>Cartografia DGPC / ICGC, IGN i SNCZI. Els serveis reben l’enquadrament del mapa. El recompte de residents s’aplica als polígons dibuixats o importats, no als píxels WMS.</p>'

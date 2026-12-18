@@ -1,0 +1,63 @@
+UIS RISC 360 V71 · 18/12/2026
+Paquet web de proves. Base: els fitxers originals de la V64.
+La pantalla inicial, la cartografia Esri/ArcGIS, Plans, Zones, Meteo, Biblioteca,
+SVA, Detectors i Fonts mantenen la distribució i les funcions de la V64. Només
+s’afegeix una pestanya principal anomenada «Gestió de l’incident» i la consulta
+BDLEP de la V65 en català. La pestanya d’incidents també es pot obrir amb #incident.
+
+CORRECCIÓ V71 · INUNCAT
+El botó INUNCAT activa i desactiva el conjunt de capes d’aigua. Si una o
+més capes del grup estan actives, el selector indica activació i un segon
+toc les retira totes, incloses les opcions fluvials i marítimes. La retirada
+no modifica les capes dels altres plans. Les opcions de període de retorn
+canvien només les capes d’aigua.
+
+GESTIÓ DE L’INCIDENT — MENÚ DE CASELLES
+La nova pestanya obre un menú visual de set caselles: Localització i mapa,
+Meteorologia, Mapes de riscos, Producte químic, Zonificació i recursos,
+Comunicació METHANE i Notes i informe.
+Cada casella obre una vista independent. Només s’hi mostra la informació relativa
+a l’apartat seleccionat (i el mapa quan és necessari). El botó «‹ Gestió de
+l’incident» o la pestanya principal torna al menú. No hi ha una llarga pantalla
+amb tots els apartats seguits. Els detalls extensos de cada apartat poden requerir
+desplaçament dins de la vista. En canviar de casella, el formulari i el mapa es
+mantenen durant la sessió.
+El focus, els perímetres, les capes i l’esborrany de l’incident se separen del
+mapa habitual. Es conserven en canviar de pestanya durant la sessió; es perden en
+recarregar o iniciar un incident nou si no s’ha desat un resum.
+• En tocar un punt dins de Gestió d’incidents es consulta model Open-Meteo,
+  sobrevent i sotavent, previsió a +2,+4,+6,+8 h, radar recent i referència ICGC
+  per adreça/PK quan està disponible. Actualització del model cada 5 minuts
+  amb la pàgina visible; marcatge de còpia no vigent si no es pot actualitzar.
+• Capes independents: INFOCAT, INUNCAT, PLASEQCAT/PLASEQTA, TRANSCAT i RADCAT
+  amb controls de color diferents. Els colors identifiquen la selecció, no el
+  perill ni una zona de risc del mapa. INFOCAT consulta capacitats del WMS
+  oficial; en cas d’error cal consultar el visor o la font original.
+• Fases regionals publicades CECAT; proximitat a establiments SEVESO; no
+  s’infereix afectació al punt o intersecció de zones per una capa WMS.
+• Dibuixa o importa perímetres KML externs, marca recursos i consulta residents
+  dins la unió dels contorns amb el mateix càlcul V64 (no víctimes ni presència
+  actual). No s’ha modificat cap criteri de zonificació ni assistència.
+• Fitxes químiques i consulta BDLEP inicial (sis fitxes; cal CSV oficial complet
+  per ampliar). Les dades oficials originals mantenen identificació i idioma.
+• METHANE, notes, informe HTML, historial local voluntari i exportació JSON.
+  No incloure dades de pacients. No és un sistema de registre clínic.
+  Les consultes a serveis cartogràfics i meteorològics transmeten coordenades.
+
+FONTS
+Open-Meteo: https://open-meteo.com/en/docs
+ICGC: https://www.icgc.cat/es/Herramientas-y-visores/Herramientas/Geocodificador-ICGC
+Mapa DGPC: https://pcivil.icgc.cat/pcivil/v2/index.html
+Meteocat: https://www.meteo.cat/observacions/radar/
+BDLEP: https://www.insst.es/documentacion/material-normativo/limites-de-exposicion-profesional-lep/buscador-valores-limite
+Vegeu BDLEP_LLEGEIXME.txt per a l’abast, reutilització, dates i CSV.
+
+INSTAL·LACIÓ I PROVES
+Descomprimeix el ZIP i puja'n el contingut a una branca de proves del repositori
+(no el ZIP mateix), mantenint les rutes. Conserva la V64 per poder tornar-hi.
+Els vídeos i documents corporatius només són al paquet intern separat, que no
+s’ha de publicar en un repositori públic. Requereix HTTPS i accés autenticat.
+Verificació de sintaxi JS, generació de la vista, estat separat de navegació i
+proves de funcions meteorològiques i BDLEP. No s’ha comprovat la presentació en un
+navegador real/iOS ni les respostes dels serveis en directe. No es calcula una
+ploma automàtica validada ni distàncies de seguretat. No s’ha publicat a GitHub.
