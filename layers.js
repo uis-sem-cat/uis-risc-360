@@ -27,6 +27,7 @@ function factory55(){
  let html=many?'<span class="risk55 cluster55">'+icon('factory')+'<b>'+n+'</b></span>':small55(k)
  let pin55=L.marker(anchor,{title:label,alt:label,icon:L.divIcon({className:'riskMarker55',html,iconSize:[32,32]})}).bindTooltip(esc(label)).on('click',()=>{
  if(drawing){say('Oculta les capes de punts per dibuixar a sota.');return}
+ if(markMode67&&addMarker67(anchor))return
  if(!many)return facility(i)
  if(map.getZoom()<16)map.fitBounds(list.map(j=>plants[j].slice(4,6)),{padding:[50,50],maxZoom:17})
  pane(0);el('findPlant').value='';el('plantList').innerHTML=list.map(j=>btn('<span>'+esc(plants[j][0])+'<small>'+esc(plants[j][1])+' · '+plants[j][3]+'</small></span>›','facility('+j+')','plant')).join('');el('digits').textContent=n+' al grup';el('findPlant').placeholder='Torna a cercar a tot el catàleg'
@@ -35,7 +36,8 @@ function factory55(){
 }
 function showNuclear55(i){
  if(drawing)return
- if(view===8){let [name,a,b]=nuclear55[i];if(addMarker67([a,b]))return;choosePoint67([a,b]);map.setView([a,b],11);showNuclear69(i);return}
+ if(markMode67&&addMarker67(nuclear55[i].slice(1)))return
+ if(view===8){let [name,a,b]=nuclear55[i];choosePoint67([a,b]);map.setView([a,b],11);showNuclear69(i);return}
  let [name,a,b]=nuclear55[i];center52([a,b]);map.setView([a,b],11);pane(6)
  el('side').innerHTML=btn('‹ Totes les capes','pane(6)')+'<h2 style="margin-top:15px">Central nuclear · '+name+'</h2><p>Emplaçament de referència del Mapa de Protecció Civil. El símbol agrupa el complex, sense distingir reactors o estat de servei.</p><div class=note>PENTA · Planificació exterior nuclear. La delimitació publicada no representa contaminació mesurada ni ordres de protecció vigents.</div><div class=stack>'+btn('Mostrar zones PENTA','toggle55(3,true);pane(6)','dark')+btn('Meteo · 8 h','pane(2);hours()')+btn('Consulta SVA radiològica','go(5);clinical(2)')+link('Protecció Civil',viewer55)+link('Estat de les centrals · CSN','https://www.csn.es/estados-operativos-de-centrales-nucleares')+'</div>'
 }

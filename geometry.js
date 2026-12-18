@@ -1,4 +1,4 @@
-const palette=['#bf2339','#e37610','#c69b00','#1574a6','#6741ae']
+const palette=['#bf2339','#e37610','#c69b00','#1574a6','#6741ae','#16834a']
 function within(y,x,ring){let hit=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){let [a,b]=ring[i],[c,d]=ring[j];if((a>y)!=(c>y)&&x<(d-b)*(y-a)/(c-a)+b)hit=!hit}return hit}
 function census(zones){
  const ids=new Set(),counts=zones.map(z=>{
