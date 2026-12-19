@@ -13,9 +13,10 @@ function go(i=2,j=0){
  if(view===8&&i!==8){leaveIncident69();if(modal.open)modal.close()}
  if(view!==8&&i===8)enterIncident69()
  view=i;tab=j
- el('nav').innerHTML=[[2,'map','Mapa'],[8,'shield','Gestió de l’incident'],[0,'shield','Plans'],[1,'list','Zones'],[7,'wind','Meteo'],[3,'chem','Biblioteca'],[5,'cross','SVA'],[6,'wave','Detectors'],[4,'tools','Fonts']].map(([n,k,t])=>btn(icon(k)+t,'go('+n+')',(n===i?'on ':'')+(n===8?'navIncident69':''))).join('')
+ el('nav').innerHTML=[[2,'map','Mapa'],[8,'shield','Gestió de l’incident'],[9,'cross','Risc biològic'],[0,'shield','Plans'],[1,'list','Zones'],[7,'wind','Meteo'],[3,'chem','Biblioteca'],[5,'cross','SVA'],[6,'wave','Detectors'],[4,'tools','Fonts']].map(([n,k,t])=>btn(icon(k)+t,'go('+n+')',(n===i?'on ':'')+((n===8||n===9)?'navIncident69':''))).join('')
  if(i===1||i===2||i===8){spatial();if(i===1)pane(3)}
  else if(i===3||i===4)library60(i===4?3:j)
+ else if(i===9)bioHome81()
  else if(i===5)clinical(j)
  else if(i===6)detectors57(j)
  else if(i===7)weather57()
