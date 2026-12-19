@@ -5,25 +5,21 @@ function weather57(){
  forecast57=null
  app.innerHTML=title('Catalunya · Hora local','Meteorologia',btn('Mapa i capes','go(2);pane(2)'))+
  '<div class=wx74><section><div id=wxmap74></div><div id=tiles74></div>'+radarTools()+'</section><section><h2>On vols consultar el temps?</h2>'+locate74()+
- '<div class="row extras74">'+btn('GPS','gps57()')+btn('Catalunya','map.fitBounds([[40.47,.15],[42.89,3.35]])')+link('Avisos Meteocat','https://www.meteo.cat/prediccio/general/')+'</div><label>Indústria<select id=site57 onchange="pick57(this.value)"><option value="">Selecciona un establiment</option>'+plants.map(([name,t],i)=>'<option value="'+i+'">'+esc(t+' · '+name)+'</option>').join('')+'</select></label><div class=context56 id=point57>Toca el mapa o tria una ubicació.</div><div id=brief74></div><small>La previsió envia el punt a Open-Meteo. Carreteres i adreces es consulten a l’ICGC. Confirma la ubicació sobre el mapa.</small></section></div><div id=out57 aria-live=polite></div>'
+ controls76()+'<div class="row extras74">'+link('Avisos Meteocat','https://www.meteo.cat/prediccio/general/')+'</div><label>Indústria<select id=site57 onchange="pick57(this.value)"><option value="">Selecciona un establiment</option>'+plants.map(([name,t],i)=>'<option value="'+i+'">'+esc(t+' · '+name)+'</option>').join('')+'</select></label><div class=context56 id=point57>Toca el mapa o tria una ubicació.</div><div id=brief74></div><small>La previsió envia el punt a Open-Meteo. Carreteres i adreces es consulten a l’ICGC. Confirma la ubicació sobre el mapa.</small></section></div><div id=out57 aria-live=polite></div>'
  map=L.map('wxmap74',{minZoom:6,maxZoom:17}).fitBounds([[40.47,.15],[42.89,3.35]])
  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{attribution:'Esri · HERE · Garmin · USGS · FAO · NOAA · OpenStreetMap contributors · GIS community'}).on('tileerror',()=>{if(el('tiles74'))el('tiles74').textContent='Esri · mapa incomplet'}).addTo(map)
- init56();toggleRadar(true)
+ init76();init56();toggleRadar(true)
  map.on('click',e=>{let p=[e.latlng.lat,e.latlng.lng];spot74=null;choose74(p,name74(p),map.getZoom())})
  if(focusPoint)set57(focusPoint,name74(focusPoint),10)
 }
-function set57(p,label,z=10){
+function set57(p,label,z=10){endCat76();
  wxSeq++;geo++;forecast57=null;focusPoint=p;spot74={p,label};lastView61=[p,13]
  el('brief74').innerHTML='';el('point57').textContent=label;el('site57').value=''
  pin?.remove();pin=L.marker(p).addTo(map).bindPopup(esc(label));map.setView(p,z)
  load57()
 }
 function pick57(v){if(v==='')return;selectedPlant=+v;set57(plants[v].slice(4,6),plants[v][0]);el('site57').value=v}
-function gps57(){
- if(!navigator.geolocation)return say('GPS no disponible')
- let n=++geo;say('Buscant posició…')
- navigator.geolocation.getCurrentPosition(r=>{if(geo===n&&view===7)choose74([r.coords.latitude,r.coords.longitude],'GPS ±'+Math.round(r.coords.accuracy)+' m',12)},()=>{if(geo===n)say('Sense GPS. Tria un municipi o un PK.')},{timeout:12000,enableHighAccuracy:true})
-}
+
 function point57(){return focusPoint}
 function brief74(h,span,wind,fmt){
  const next=k=>h[k].slice(1,span+1),peak=next('wind_gusts_10m'),rain=next('precipitation'),risk=next('precipitation_probability')

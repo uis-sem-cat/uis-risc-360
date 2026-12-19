@@ -8,7 +8,7 @@ function go(i=2,j=0){
  if(i===8&&view===8&&map){incidentHome70();return}
  if(drawing&&!confirm('Descartar el perímetre inacabat?'))return
  if(view===8&&!switching75)store75();
- drawing=false;wxSeq++;geo++;cancelMarker72(false)
+ close76();drawing=false;wxSeq++;geo++;cancelMarker72(false)
  if(map){if(view===8)incidentCamera69=[map.getCenter(),map.getZoom()];else lastView61=[map.getCenter(),map.getZoom()];map.remove();map=null;pin=null}
  if(view===8&&i!==8){leaveIncident69();if(modal.open)modal.close()}
  if(view!==8&&i===8)enterIncident69()
