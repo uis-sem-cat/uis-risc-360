@@ -111,6 +111,6 @@ function choose74(p,label,z){
  center52(p);map.setView(p,z);pane(met?2:1);if(met)hours()
 }
 function radarAuto74(){
- if(!radar56&&radStatus!=='Consultant…')toggleRadar(true)
+ if(!radOff78&&!radar56&&radStatus!=='Consultant…')toggleRadar(true)
 }
 

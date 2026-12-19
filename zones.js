@@ -1,4 +1,4 @@
-function paint(){zoneLayer.clearLayers();if(el('showzones').checked)scene.zones.forEach(z=>L.polygon(z.rings,{color:palette[z.color],weight:3,fillOpacity:.13,dashArray:z.kind==='Esbós'?'8 6':z.kind==='Comandament'?null:'3 4',interactive:false}).bindTooltip(esc(z.kind+' · '+z.name),{permanent:true,direction:'center',className:'tag53'}).addTo(zoneLayer))}
+function paint(){zoneLayer.clearLayers();if(el('showzones').checked)scene.zones.forEach(z=>L.polygon(z.rings,{color:palette[z.color],weight:3,fill:true,fillOpacity:.23,dashArray:z.kind==='Esbós'?'8 6':z.kind==='Comandament'?null:'3 4',interactive:false}).addTo(zoneLayer))}
 function fitZones(){if(scene.zones.length)map.fitBounds(scene.zones.flatMap(z=>z.rings[0]),{padding:[22,22],maxZoom:16})}
 
 let color61=0,zoneCount61=0,zoneType72=0
