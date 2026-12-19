@@ -1,0 +1,15 @@
+.hPin79.leaflet-marker-icon{background:#005eae;color:white;border:3px solid white;box-shadow:0 1px 5px #002a5688;border-radius:10px;font:900 23px/30px system-ui;text-align:center;box-sizing:border-box}
+.hPin79 b{position:absolute;right:-10px;top:-10px;background:#ffe51a;color:#10273c;border:1px solid #163b55;min-width:20px;border-radius:15px;font:800 13px/19px system-ui}
+.bar76 .hToggle79[aria-pressed=true]{background:#005eae!important;color:white!important}
+.hFind79[hidden]{display:none!important}
+#hDlg79{padding:16px;max-height:88dvh;overflow:auto;overscroll-behavior:contain;color:#123048;line-height:1.45}
+#hDlg79 header,#hDlg79 .hRoute79{position:static;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#075798;background:white;padding:0;margin:0 0 10px;font-size:13px;box-shadow:none;border:0}
+#hDlg79 h2{font-size:21px;margin:6px 0;line-height:1.2}
+#hDlg79 p,#hDlg79 h3{margin:10px 0;font-size:15px}
+#hDlg79 small{display:block;color:#465f72;font-size:13px}
+#hDlg79 button,#hDlg79 .hRoute79 a{display:block;min-height:44px;background:#ecf3fa;border:0;border-radius:10px;color:#124572;text-decoration:none;font:700 15px/1.35 system-ui;padding:12px}
+#hDlg79 .hRoute79 a:first-child{background:#005eae;color:white;flex:1;text-align:center;font-size:17px}
+#hDlg79 input{width:100%;font-size:16px;padding:12px}
+#hResults79 button{width:100%;text-align:left;margin:6px 0}
+#hDlg79 .hUrg79{padding:10px;background:#fff6ce;border-left:4px solid #e8ba00}
+#hDlg79 details{font-size:14px;padding:8px 0}

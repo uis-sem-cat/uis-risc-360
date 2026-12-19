@@ -1,7 +1,7 @@
 let cam76=null,watch76=null,fix76=null,gpsLayer76=null,generation76=0,gpsError76='',expiry76
 function controls76(search=false){
  const control=(key,label,fn)=>'<button type="button" class="ctl76" data-key="'+key+'" data-title="'+label+'" aria-pressed="false" onclick="'+fn+'">'+label+'</button>'
- return '<div class="row bar76">'+(search?control('find','Municipi / PK','search76()'):'')+control('gps','GPS','gps76()')+control('cat','Catalunya','cat76()')+'</div><div class="state76" role="status" hidden></div>'+(search?'<div id="find76" hidden></div>':'')
+ return '<div class="row bar76">'+(search?control('find','Municipi / PK','search76()'):'')+control('gps','GPS','gps76()')+control('cat','Catalunya','cat76()')+'<button type="button" class="hToggle79" aria-pressed="false" onclick="hToggle79()">Hospitals</button><button type="button" class="hFind79" hidden onclick="hList79()">Cerca hospital</button></div><div class="state76" role="status" hidden></div>'+(search?'<div id="find76" hidden></div>':'')
 }
 function sync76(){
  let active={find:!!el('find76')&&!el('find76').hidden,cat:!!cam76,gps:watch76!==null}
@@ -35,6 +35,7 @@ function showMap76(){
  if(r.top<0||r.bottom>innerHeight)m.scrollIntoView({block:'center'})
 }
 function init76(){
+ hInit79()
  map.on('dragstart',endCat76)
  map.getContainer().addEventListener('wheel',endCat76,{passive:true})
  map.getContainer().addEventListener('click',e=>{if(e.target.closest('.leaflet-control-zoom'))endCat76()})
