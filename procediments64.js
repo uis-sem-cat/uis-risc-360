@@ -1,5 +1,6 @@
 const base64UIS='https://uis-risc-360-v51.captivatingwalnut64.chatgpt.site/'
 const originals64=[
+ [3,'Transport de pacients infecciosos d’alt risc · Proposta UIS en revisió','risc-uis',50,'14/12/2026','N100.U00.0.D5.00128','risc biologic biológico trasllat infecciós alt risc desvestit vestit brífing avaria linia de vida'],
  [3,'Biocàpsula · Aïllament de transport de pressió negativa','biocapsula',14,'09/2022','N100.U00.0.D3.00150','capsula aislamiento presion negativa transport infecciosos'],
  [3,'Transport de pacients infecciosos d’alt risc','transport',7,'07/2021','v02','trasllat traslado enfermedades malalties infeccioses hcid'],
  [3,'Actuació davant de pacients amb sospita de malalties infeccioses','infeccioses',43,'12/2022','v01','sospita enfermedades infecciosas pacient biologic'],
@@ -28,9 +29,9 @@ function select64(i){
 function papers64(q,v){
  const plain=t=>norm(t).replace(/[^a-z0-9]/g,'')
  const items=originals64.filter(([g,t,id,p,date,code,keys],i)=>{
- const tag=[1,1,1,2,2,2,3,3,3,4,4,4][i]
+ const tag=[1,1,1,1,2,2,2,3,3,3,4,4,4][i]
  return (!section64||tag===section64||(section64===3&&id==='bomba')||(section64===4&&id==='dutxa'))&&(!v||v===String(g))&&q.split(/\s+/).every(w=>plain([t,id,date,code,keys,types60[g],groups64[tag]].join(' ')).includes(plain(w)))
  })
  if(!items.length)return ''
- return '<h2>Documents UIS · '+items.length+'</h2><div class=docs64>'+items.map(([g,t,id,p,date,code])=>'<a href="'+base64UIS+'procediments/'+id+'.pdf" target="_blank" rel="noopener noreferrer"><span><small>'+esc(code)+' · '+date+'</small><strong>'+esc(t)+'</strong><small>'+p+' pàgines</small></span><b>PDF ↗</b></a>').join('')+'</div>'
+ return '<h2>Documents UIS · '+items.length+'</h2><div class=docs64>'+items.map(([g,t,id,p,date,code])=>id==='risc-uis'?'<button type="button" class="wide" onclick="'+(inside83?'reader83()':'go(9)')+'"><span><small>'+esc(code)+' · '+date+'</small><strong>'+esc(t)+'</strong><small>'+(inside83?'Llegir · 50 pàgines':'Guia operativa')+'</small></span></button>':'<a href="'+base64UIS+'procediments/'+id+'.pdf" target="_blank" rel="noopener noreferrer"><span><small>'+esc(code)+' · '+date+'</small><strong>'+esc(t)+'</strong><small>'+p+' pàgines</small></span><b>PDF ↗</b></a>').join('')+'</div>'
 }
