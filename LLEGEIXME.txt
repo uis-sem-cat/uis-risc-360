@@ -1,4 +1,4 @@
-UIS RISC 360 · V68 · Pilot intern
+UIS RISC 360 · V75 · Pilot intern
 Material intern. Lliura únicament a personal autoritzat per un canal corporatiu restringit.
 El paquet no inclou autenticació. No publicar en allotjament obert ni repositoris públics.
 
@@ -10,5 +10,5 @@ Configuració per a Sistemes
 5. Provar amb compte autoritzat, compte aliè al grup i sessió tancada des d’iPhone, iPad i Android. Verificar inici, #epi, #procediments, els 12 PDF, els tres vídeos, salts de reproducció, mapes i meteorologia. Comprovar denegació d’enllaços directes sense permisos, després de la baixa i després de tancar sessió. Provar l’accés des de fora de la base. Distribuir només l’enllaç corporatiu definitiu.
 6. Els arxius multimèdia són dins de web/epi/ i web/procediments/. El llistat SHA256 permet verificar la còpia. No servir el ZIP ni aquest document.
 7. BDLEP: vegeu BDLEP_LLEGEIXME.txt. No es restableix la memòria cau de contingut privat. La consulta sense connexió és una exportació independent amb dades públiques.
-8. Gestió d’incidents: historial exclusivament local i voluntari. No introduir dades de pacients ni publicar documents interns. Els colors de la interfície no són nivells de perill.
-9. Interfície V68 en català. Els documents originals i les dades de tercers es mantenen en la llengua original.
+8. Gestió d’incidents: desament automàtic local al navegador. No introduir dades de pacients ni publicar documents interns. Els colors de la interfície no són nivells de perill.
+9. Interfície V75 en català. Els documents originals i les dades de tercers es mantenen en la llengua original.

@@ -11,7 +11,7 @@ function showRad(){
 function clearRadar(){radToken++;radar56?.remove();radar56=null;radReady=false;radStatus='';frames56=[];radPos=-1;showRad()}
 async function toggleRadar(on){
  clearRadar();if(!on)return
- if(el('timeline')&&hourIndex>0&&series.length)selectHour(0)
+ if(view!==7&&el('timeline')&&hourIndex>0&&series.length)selectHour(0)
  let n=radToken;radStatus='Consultant…';showRad()
  try{let r=await fetch('https://api.rainviewer.com/public/weather-maps.json',{cache:'no-store',signal:AbortSignal.timeout(16000)})
  if(!r.ok)throw Error()
@@ -27,7 +27,7 @@ function frameRadar(i){
  let failed=false
  radar56=L.tileLayer('https://tilecache.rainviewer.com'+frame.path+'/256/{z}/{x}/{y}/2/1_0.png',{maxNativeZoom:7,maxZoom:19,minZoom:0,opacity:radOpacity,pane:'rain56',attribution:'<a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a>',updateWhenIdle:true})
  function state(s){if(n!==radToken)return;radStatus=s;showRad()}
- radar56.on('loading',()=>{radReady=false;state('Carregant imatge…')}).on('tileerror',()=>{failed=true;radReady=false;state('Imatge incompleta · revisa Meteocat')}).on('load',()=>{if(n!==radToken)return;radReady=!failed;state(failed?'Imatge incompleta · revisa Meteocat':i===frames56.length-1?'Última imatge rebuda':'Històric')}).addTo(map)
+ radar56.on('loading',()=>{failed=false;radReady=false;state('Carregant imatge…')}).on('tileerror',()=>{failed=true;radReady=false;state('Imatge incompleta · revisa Meteocat')}).on('load',()=>{if(n!==radToken)return;radReady=!failed;state(failed?'Imatge incompleta · revisa Meteocat':i===frames56.length-1?'Última imatge rebuda':'Històric')}).addTo(map)
  showRad()
  setTimeout(()=>{if(n===radToken&&!radReady&&!failed)state('Sense confirmació de càrrega')},20000)}
 function init56(){

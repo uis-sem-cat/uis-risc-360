@@ -23,7 +23,7 @@ function openFire60(){
 }
 function fire60(){
  el('side').innerHTML='<div class=tag>INFOCAT · Incendis forestals</div><h2>Situació forestal</h2><div id=fireState60 class=context56></div><div class="row actions59">'+btn('Actualitza','check59();maps60()')+link('Pla INFOCAT',source('INFOCAT'))+'</div><a class="btn primary wide" target="_blank" rel="noopener noreferrer" href="'+forest60.fires+'">Mapa d’incendis en curs · Bombers ↗</a><p class=muted>Serveis de vegetació forestal, agrícola i urbana. La mida indica recursos assignats, no superfície cremada. Confirma fase i perímetre amb comandament.</p><div id=map60></div><h3>Treball sobre el mapa</h3>'+context56()+
- '<div class="grid60">'+btn('Vent i fum · 8 h','pane(7)','dark')+btn('Meteo i capes','weatherMap59()')+btn('Dibuixar sector','sector59()')+btn('Residents','pane(4)')+btn('Coordenades','pane(1)')+'</div><p><small>El vent orienta la consulta. Per valorar la dispersió importa els contorns externs a Zones. Els residents estimats no indiquen exposició.</small></p>'+radarTools()+
+ '<div class="grid60">'+btn('Vent i fum · 8 h','pane(7)','dark')+btn('Meteo i capes','weatherMap59()')+btn('Dibuixar sector','sector59()')+btn('Residents','pane(4)')+btn('Municipi / PK','pane(1)')+'</div><p><small>El vent orienta la consulta. Per valorar la dispersió importa els contorns externs a Zones. Els residents estimats no indiquen exposició.</small></p>'+radarTools()+
  '<h3>Coordinació sanitària</h3><div class=stack>'+btn('Consulta forestal','go(3,3);filter60(1)')+btn('METHANE','methane61()')+link('Estat de la xarxa viària',forest60.roads)+link('Qualitat de l’aire · estacions',forest60.air)+link('Portal de Bombers',forest60.bombers)+'</div>'
  fireStatus60();maps60();showRad()
 }

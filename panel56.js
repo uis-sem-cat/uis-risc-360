@@ -1,8 +1,8 @@
 let chemical56=null,owner56=null
 function context56(){
  let a=(owner56===scene?chemical56:null)||scene.chem,linked=scene.point&&focusPoint&&scene.point.join()===focusPoint.join(),n=plants[selectedPlant]
- return '<div class="context56"><div class=tag>'+'Consulta del mapa'+'</div>'+(n&&focusPoint&&n.slice(4,6).join()===focusPoint.join()?'<b>'+esc(n[0])+'</b><br>':'')+(a?'<b>Producte consultat · '+esc(a)+'</b><br>':'')+(focusPoint?'<small>'+focusPoint.map(v=>v.toFixed(5)).join(' , ')+' · WGS84</small>':'')+'</div>'}
-function route56(){return context56()+(owner56===scene&&chemical56?btn('Tancar consulta química','chemical56=null;pane(2)'):'')+(!focusPoint?'<p>Toca el mapa o selecciona una indústria per situar la consulta.</p><div class=row>'+btn('Indústries','pane(0)')+btn('Coordenades / GPS','pane(1)')+'</div>':'')}
+ return '<div class="context56"><div class=tag>'+'Consulta del mapa'+'</div>'+(n&&focusPoint&&n.slice(4,6).join()===focusPoint.join()?'<b>'+esc(n[0])+'</b><br>':'')+(a?'<b>Producte consultat · '+esc(a)+'</b><br>':'')+(focusPoint?'<small>'+esc(name74(focusPoint,view===8))+'</small>':'')+'</div>'}
+function route56(){return context56()+(owner56===scene&&chemical56?btn('Tancar consulta química','chemical56=null;pane(2)'):'')+(!focusPoint?'<p>Toca el mapa o selecciona una indústria per situar la consulta.</p><div class=row>'+btn('Indústries','pane(0)')+btn('Municipi / PK / GPS','pane(1)')+'</div>':'')}
 function hoursPanel56(){
  return '<div id=timeline></div><div class=stack>'+btn('Previsió · 8 h','hours()','primary wide')+'<small>Open-Meteo rep les coordenades del punt i, en activar la capa, les de la malla de 44 × 44 km. Dades de model. No determina exposició ni dispersió.</small></div>'}
 function render56(){

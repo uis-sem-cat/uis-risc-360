@@ -1,0 +1,6 @@
+Gestió UIS · V75.1
+Uso interno. No subas el ZIP completo a GitHub.
+01_Interna contiene la web con los 12 PDF y los 3 vídeos. Úsala solo en un alojamiento con acceso restringido.
+02_GitHub contiene únicamente la versión sin esos documentos ni vídeos. Si actualizas GitHub, utiliza solo el contenido de esa carpeta.
+Gestio_UIS.png es el icono original.
+Los incidentes se guardan en el navegador de cada dispositivo y no están incluidos en este paquete.
