@@ -38,7 +38,7 @@ function mount59(){
  window.addEventListener('online',check59);window.addEventListener('offline',draw59)
 }
 function guardHome59(){
- app.insertAdjacentHTML('afterbegin',panel('<div class="row spread"><h2>Situació de guàrdia</h2>'+link('Dades obertes · DGPC',cecat59)+'</div><div id=phases59></div><div class="row actions59">'+btn('Vent i població','go(2);pane(7)','primary')+btn('INUNCAT · Aigua','go(2);flood59(true)')+btn('INFOCAT · Incendi','openFire60()')+link('Previsió i avisos','https://www.meteo.cat/prediccio/general/')+'</div>'))
+ app.insertAdjacentHTML('afterbegin',panel('<div class="row spread"><h2>Situació de guàrdia</h2>'+link('Dades obertes · DGPC',cecat59)+'</div><div id=phases59></div><div class="row actions59">'+btn('Vent i població','go(2);pane(7)','primary')+btn('INUNCAT · Aigua','start(3)')+btn('INFOCAT · Incendi','start(4)')+link('Previsió i avisos','https://www.meteo.cat/prediccio/general/')+'</div>'))
  if(rows59||stamp59)draw59();else el('phases59').textContent='Consultant les fases publicades…'
  check59()
 }
