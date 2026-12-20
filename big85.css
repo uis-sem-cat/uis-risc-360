@@ -1,0 +1,38 @@
+@media(min-width:901px){
+ #desk{grid-template-columns:minmax(0,1fr) clamp(335px,28vw,440px);height:80dvh}
+}
+@media(max-width:900px){
+ #desk #canvas:not(.big85){height:75dvh;min-height:360px;position:relative;top:auto}
+}
+@media(min-width:701px) and (max-width:1050px){
+ #incidentDetails70[data-section] .detailGrid70{display:flex;flex-direction:column}
+ #incidentDetails70 .detailGrid70>.incidentCard69{width:100%}
+}
+#incidentDetails70[data-section] .geo69 #canvas:not(.big85) #map{height:65dvh;min-height:270px}
+#wxmap74,#atlasMap84{height:72dvh;min-height:270px}
+.atlas84 #map60 .preview60 img,.preview60 img{max-height:80dvh}
+html.expand85,html.expand85 body{overflow:hidden!important;overscroll-behavior:none}
+#canvas.big85,#wxmap74.big85,#atlasMap84.big85,dialog.photo85{
+ position:fixed!important;inset:0!important;z-index:4500!important;box-sizing:border-box;
+ width:100%!important;height:100vh!important;height:100dvh!important;max-width:none!important;max-height:none!important;
+ min-height:0!important;border:0!important;border-radius:0!important;margin:0!important;
+ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)
+}
+#canvas.big85 #map{height:auto!important;flex:1 1 0!important;min-height:0!important}
+#canvas.big85 #mapHint{flex:none;max-height:26dvh;overflow:auto}
+.leaflet-container button.zoom85,.photo85 button,.view85{background:#12354c;color:white;border:2px solid white;border-radius:10px;box-shadow:0 2px 6px #10283c44;font:bold 14px system-ui;min-height:44px;padding:8px 11px;width:auto;cursor:pointer}
+.zoom85:before{content:'⛶';font-size:20px;vertical-align:middle;margin-right:5px}
+.big85 .zoom85:before{content:'×'}
+#canvas:not(.big85) .quick85{display:none}
+.quick85{display:flex;gap:6px;padding:5px;background:#19364d;flex:none}
+.quick85 select{flex:1;width:0;min-width:0;background:white;color:#12354c;font:bold 16px system-ui;padding:6px;min-height:42px;border-radius:8px}
+@media(max-height:550px){
+ #canvas.big85 #tools52{display:none}
+ .big85 .leaflet-control-zoom{display:none}
+ .big85 #mapHint{font-size:12px;padding:2px}
+}
+dialog.photo85[open]{display:flex;flex-direction:column;background:#10293b}
+.photo85 header{display:flex;gap:8px;padding:6px;justify-content:space-between;background:#10293b}
+.photo85 div{flex:1;overflow:auto;min-height:0}
+.photo85 img{width:100%;height:100%;object-fit:contain;max-width:none;max-height:none}
+.photo85 .large85 img{width:200%;height:auto}
