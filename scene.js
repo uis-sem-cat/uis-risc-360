@@ -13,7 +13,7 @@ function spatial(){
  paint();drawMarkers67();if(focusPoint){center52(focusPoint);map.setZoom(13)}else if(scene.zones.length)fitZones()
  if(view===8){if(incidentCamera69)map.setView(...incidentCamera69);mode53=10;panel66();if(focusPoint)select67(focusPoint,false);incidentHome70()}else{if(lastView61)map.setView(...lastView61);pane(6)};setTimeout(()=>{if(map&&(view!==8||incidentMapVisible70()))map.invalidateSize()},100)}
 function togglePlants(){let v=el('plants').checked;toggle55(0,v);toggle55(1,v)}
-function center52(p){endCat76();focusPoint=p;wxSeq++;pin?.remove();pin=L.marker(p,{interactive:false}).addTo(map);map.panTo(p);windLayer.clearLayers();hint()}
+function center52(p){endCat76();focusPoint=p;wxSeq++;pin?.remove();pin=L.marker(p,{icon:focusIcon89(),interactive:false,keyboard:false,zIndexOffset:1200}).addTo(map);map.panTo(p);windLayer.clearLayers();hint()}
 function hint(){if(!drawing&&markMode67){let t=resourceType72(markMode67);el('mapHint').innerHTML='<b>'+esc((markMove72===null?'Toca el mapa per situar ':'Toca el mapa per moure ')+(t?markerRole72(t):''))+'</b> '+btn('Cancel·la','cancelMarker72()');return}el('mapHint').innerHTML=drawing?'<b>'+points.length+' vèrtexs · Toca el mapa</b> '+btn('Desfer','points.pop();redraw()')+btn('Tancar','finishZone()','primary')+btn('Cancel·lar','cancelZone()'):focusPoint?'<b>'+esc(name74(focusPoint,view===8))+'</b> · '+'Punt de consulta':view===8?'Toca el mapa per situar el focus de l’incident.':'Toca una fàbrica per veure’n la fitxa. El número indica un grup.'}
 function pane(i){if(drawing)return say('Acaba o cancel·la el dibuix');if(view===8)return incidentTool69(i);cancelMarker72(false);guideLayer59.clearLayers();pointMode59=false;mode53=i;wxSeq++;gridRequest++;series=[];hourIndex=0;field53=null;modelLayer.clearLayers();windLayer.clearLayers();[...el('sections').children].forEach((b,j)=>b.classList.toggle('on',i===j));el('sections').children[5].setAttribute('aria-pressed',String(i===5));el('sections').children[5].textContent=i===5?'Distància · Atura':'Distància';el('side').scrollTop=0;[industry,locationPane,meteo,plume,population,distance61,riskPanel55,operator59,hydro59,fire60][i]();hint();if(i===3)pickFrame(frame53)}
 function industry(){el('side').innerHTML='<h2>Establiments SEVESO</h2><input id=findPlant type=search placeholder="Empresa, municipi, comarca…" aria-label="Cercar indústria" oninput="listPlants()"><div class="row legend"><span>● Superior</span><span>● Inferior</span><small id=digits></small></div><div id=plantList></div><small>Generalitat · 26/08/2026 · RD 840/2015. No inclou totes les indústries químiques.</small><div class=row>'+link('Catàleg',catalog)+link('Protecció Civil',root+'mapa_de_proteccio_civil/index.html')+'</div>';listPlants()}
@@ -44,4 +44,11 @@ function tap61(p){
  let m=map.distance(measure61[0],p)
  el('dist61').textContent=measure61.length===1?'Tria el segon punt':(m>=1000?(m/1000).toFixed(2)+' km':Math.round(m)+' m')+' · '+Math.round(angle59(measure61[0],p))+'°'
  if(measure61.length===2)L.polyline(measure61,{color:'#14344f',interactive:false,dashArray:'6 4'}).addTo(guideLayer59)
+}
+
+function focusIcon89(){
+ return L.divIcon({
+  className:'focus89',iconSize:[100,44],iconAnchor:[50,44],popupAnchor:[0,-43],
+  html:'<span class="label89"><span aria-hidden="true"></span>Gestió UIS</span>'
+ })
 }

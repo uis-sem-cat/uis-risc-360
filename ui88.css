@@ -116,3 +116,9 @@ body:has(#desk) main#app{width:min(96%,1550px);margin:8px auto}
  .uis58 .unit58 strong{font-size:16px}
  .uis58 .unit58 span{display:none}
 }
+
+.leaflet-marker-icon.focus89{background:none;border:0;filter:drop-shadow(0 1px 2px #122b4080)}
+.focus89 .label89{position:absolute;inset:0 0 auto;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:5px;height:29px;background:#ffe91a;color:#102838;border:2px solid #102838;border-radius:7px;white-space:nowrap;font:800 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.focus89 .label89 span{width:5px;height:5px;margin:0 7px 7px 0;background:#c8261c;box-shadow:7px 0 #c8261c,0 7px #c8261c,7px 7px #c8261c}
+.focus89:before{content:"";position:absolute;left:48px;top:28px;width:4px;height:16px;background:#102838}
+.focus89:after{content:"";position:absolute;left:44px;top:38px;box-sizing:border-box;width:12px;height:12px;border:2px solid white;box-shadow:0 0 0 1px #102838;background:#ce261c;border-radius:50%}

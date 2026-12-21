@@ -15,7 +15,7 @@ function weather57(){
 function set57(p,label,z=10){endCat76();
  wxSeq++;geo++;forecast57=null;focusPoint=p;spot74={p,label};lastView61=[p,13]
  el('brief74').innerHTML='';el('point57').textContent=label;el('site57').value=''
- pin?.remove();pin=L.marker(p).addTo(map).bindPopup(esc(label));map.setView(p,z)
+ pin?.remove();pin=L.marker(p,{icon:focusIcon89(),title:"Gestió UIS",zIndexOffset:1200}).addTo(map).bindPopup(esc(label));map.setView(p,z)
  load57()
 }
 function pick57(v){if(v==='')return;selectedPlant=+v;set57(plants[v].slice(4,6),plants[v][0]);el('site57').value=v}
