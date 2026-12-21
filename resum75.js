@@ -30,7 +30,7 @@ function persist75(cases,id){
  try{
  if(localStorage.getItem(key75)!==raw75){blocked75=true;issue75='Hi ha canvis en una altra pestanya. Exporta i torna a obrir.';return false}
  let raw=JSON.stringify({active:id,cases})
- localStorage.setItem(key75,raw);raw75=raw;cases75=cases;active75=id;issue75='';return true
+ localStorage.setItem(key75,raw);raw75=raw;cases75=cases;active75=id;issue75='';status88();return true
  }catch{issue75='No s’ha desat. Revisa l’espai del dispositiu o exporta.';return false}
 }
 function status75(msg){
@@ -92,7 +92,7 @@ function summary75(){
  let res=x.markers.map((r,i)=>btn(esc(r.role),'openIncident70(&quot;zones&quot;);locateResource72('+i+')')).join('')
  let msgs=fields75.map((t,i)=>'<div class=msg75><b>'+t+'</b><span>'+esc(x.methane[i]||'—')+'</span></div>').join('')
  let weather=m?'<b>Model · '+date67(m.current.time*1000)+'</b><p>'+fmt67(m.current.temperature_2m,'°C')+' · HR '+fmt67(m.current.relative_humidity_2m,'%')+' · Vent de '+windLabel67(m.current.wind_direction_10m)+' · '+fmt67(m.current.wind_speed_10m,'km/h')+'</p>':'Consulta el model al punt seleccionat.'
- h.innerHTML='<section class=hero75><div class=tag>Incident actual · '+(issue75?'Revisa el desament':a?'Desat '+date67(a.date):'En curs')+'</div><h2>'+esc(name75(x))+'</h2><p>'+esc(location)+' · '+x.zones.length+(x.zones.length===1?' zona':' zones')+' · '+x.markers.length+(x.markers.length===1?' recurs':' recursos')+'</p><div class=row>'+btn('Veure desplegament','fit75()','primary')+btn('Desa ara','save66();summary75()')+btn('Informe','report67()')+btn('Exporta JSON','download67(JSON.stringify(currentReport67(),null,2),&quot;incident.json&quot;,&quot;application/json&quot;)')+'</div></section><div class=grid75>'+
+ h.innerHTML='<section class=hero75><div class=tag>Incident actual · '+(issue75?'Revisa el desament':a?'Desat '+date67(a.date):'En curs')+'</div><h2>'+esc(name75(x))+'</h2><p>'+esc(location)+' · '+x.zones.length+(x.zones.length===1?' zona':' zones')+' · '+x.markers.length+(x.markers.length===1?' recurs':' recursos')+'</p><div class=row>'+btn('Comparteix o finalitza','finish87()','dark')+btn('Veure desplegament','fit75()','primary')+btn('Desa ara','save66();summary75()')+btn('Informe','report67()')+btn('Exporta JSON','download67(JSON.stringify(currentReport67(),null,2),&quot;incident.json&quot;,&quot;application/json&quot;)')+'</div></section><div class=grid75>'+
  info('Localització','<strong>'+esc(location)+'</strong><p>'+esc(x.location?.label||'')+'</p>'+(x.point?x.point.map(v=>v.toFixed(5)).join(', '):''),'location')+
  info('Producte',products,'chemical')+
  info('Meteorologia','<small>Instantània de consulta · Revisa les dades actuals</small><p>'+weather+'</p>','meteo')+

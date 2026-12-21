@@ -1,0 +1,18 @@
+#finish87{box-sizing:border-box;width:min(620px,96vw);max-width:96vw;max-height:92dvh;border:0;border-radius:16px;padding:0;color:#16344a;font:16px/1.4 system-ui;overscroll-behavior:contain}
+#finish87::backdrop{background:#102940ad}
+#finish87 .top87{display:flex;justify-content:space-between;align-items:center;padding:8px 16px;background:#13344b;color:white;border-bottom:4px solid #ffd32d;font-size:13px}
+#finish87 section{padding:16px}
+#finish87 h2,#finish87 p{margin:0 0 12px;overflow-wrap:anywhere}
+#finish87 #who87{font-weight:bold;color:#146361}
+#finish87 textarea{display:block;width:100%;margin:6px 0;box-sizing:border-box;min-height:130px;font-size:16px;padding:10px;background:#f3f8fa;color:#153348}
+#finish87 button,.bar75 .end87{min-height:44px;background:white;color:#16344a;padding:9px 12px}
+#finish87 .row,.bar75{display:flex;gap:7px;flex-wrap:wrap}
+#finish87 #send87{margin:14px 0 8px}
+#finish87 #wa87{background:#096850;color:white}
+#finish87 #mail87{background:#155486;color:white}
+#finish87 .danger87{background:#a62132;color:white}
+#finish87 #ask87{width:100%;margin-top:8px}
+#finish87 #error87{color:#982033}
+#finish87 #status87,#finish87 small{font-size:14px;color:#42586b}
+#finish87 [hidden]{display:none!important}
+.bar75 .end87{border:2px solid #ac3442;color:#921728}
